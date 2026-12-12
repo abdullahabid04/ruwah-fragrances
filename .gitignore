@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 /.phpunit.cache
 /node_modules
 /public/hot
@@ -6,51 +5,39 @@
 /storage/*.key
 /storage/pail
 /vendor
+
+# Laravel environment and secrets
 .env
 .env.backup
 .env.production
+/auth.json
 .phpactor.json
 .phpunit.result.cache
-Homestead.json
-Homestead.yaml
-npm-debug.log
-yarn-error.log
-/auth.json
+
+# IDEs and editors
 /.fleet
 /.idea
 /.nova
 /.vscode
 /.zed
-=======
-/vendor/
-node_modules/
+
+# Operating system / local development
+/.vagrant
+Homestead.json
+Homestead.yaml
+
+# Laravel legacy files
+/bootstrap/compiled.php
+/app/storage/
+
+# Legacy public path exclusions
+/public_html/storage
+/public_html/hot
+
+# Logs
 npm-debug.log
 yarn-error.log
 
-# Laravel 4 specific
-bootstrap/compiled.php
-app/storage/
-
-# Laravel 5 & Lumen specific
-public/storage
-public/hot
-
-# Laravel 5 & Lumen specific with changed public path
-public_html/storage
-public_html/hot
-
-storage/*.key
-.env
-Homestead.yaml
-Homestead.json
-/.vagrant
-.phpunit.result.cache
-/.phpunit.cache
-
-/public/build
-/storage/pail
-.env.backup
-.env.production
-.phpactor.json
-auth.json
->>>>>>> 60577d31a0cc21e8bde0f59973b48b23b02a2fa2
+# IMPORTANT:
+# Do NOT ignore /public/build.
+# Vite production assets must be committed to GitHub.
