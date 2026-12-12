@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # RUWAH Fragrances — Coding Agent Handoff v1.5
 
 **Updated design:** Single Floating Shelf Showroom.
@@ -52,3 +53,6 @@ v1.5 — retains the v1.4 single-shelf structure; adds owner-supplied bottle-onl
 
 ## Product asset quality
 Transparent PNGs are automated draft cut-outs and require visual QA before production. Original JPEGs are retained unchanged as fallbacks. See `08_PRODUCT_ASSETS/PRODUCT_IMAGE_PROCESSING_NOTES.md`.
+=======
+# ruwah-fragrances
+>>>>>>> 60577d31a0cc21e8bde0f59973b48b23b02a2fa2
