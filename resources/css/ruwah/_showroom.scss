@@ -1,0 +1,867 @@
+/* ------------------------------------------------------------------ Single-shelf showroom */
+
+body.showroom-body {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+.showroom-main {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    isolation: isolate;
+    transition: filter 0.42s var(--rw-ease), transform 0.42s var(--rw-ease);
+}
+
+.showroom-body.is-overlay-open .showroom-main {
+    filter: blur(6px) brightness(0.66) saturate(0.9);
+    transform: scale(1.012);
+}
+
+.showroom-body.is-drawer-open .showroom-main {
+    filter: brightness(0.72);
+}
+
+.showroom-atmosphere {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 102%, rgba(120, 104, 82, 0.10), transparent 58%),
+        radial-gradient(ellipse at 50% -14%, rgba(210, 210, 210, 0.03), transparent 46%),
+        linear-gradient(180deg, #090909 0%, #0a0a0a 46%, #080808 100%);
+}
+
+.showroom-atmosphere::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 12% 18%, rgba(230, 180, 105, 0.55) 0 2px, transparent 3px),
+        radial-gradient(circle at 82% 12%, rgba(230, 180, 105, 0.36) 0 1.5px, transparent 3px),
+        radial-gradient(circle at 90% 46%, rgba(230, 180, 105, 0.3) 0 1.5px, transparent 3px),
+        radial-gradient(circle at 8% 62%, rgba(230, 180, 105, 0.26) 0 1.5px, transparent 3px);
+    filter: blur(1px);
+    opacity: 0.75;
+}
+
+.showroom-atmosphere__lamp {
+    position: absolute;
+    width: 34vw;
+    height: 36vh;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.4;
+}
+
+.showroom-atmosphere__lamp--left {
+    top: -14%;
+    left: -10%;
+    background: radial-gradient(circle, rgba(214, 214, 214, 0.05), transparent 66%);
+}
+
+.showroom-atmosphere__lamp--right {
+    top: -20%;
+    right: -12%;
+    background: radial-gradient(circle, rgba(214, 214, 214, 0.04), transparent 66%);
+}
+
+.showroom-atmosphere__vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 54%, transparent 34%, rgba(0, 0, 0, 0.6) 100%);
+}
+
+/* ------------------------------------------------------------------ Stage */
+
+.showroom-stage {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: clamp(0.35rem, 1.4vh, 1rem);
+    width: 100%;
+    max-width: 1440px;
+    height: 100%;
+    margin: 0 auto;
+    padding: clamp(0.5rem, 1.8vh, 1.4rem) clamp(1rem, 3vw, 3rem) clamp(0.6rem, 1.8vh, 1.4rem);
+}
+
+/* ------------------------------------------------------------------ Intro */
+
+.showroom-intro {
+    justify-self: center;
+    max-width: 62ch;
+    text-align: center;
+}
+
+.showroom-intro .eyebrow {
+    margin-bottom: 0.25rem;
+}
+
+.showroom-intro h1 {
+    margin: 0;
+    font-size: clamp(1.9rem, 3.4vw, 3.1rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+}
+
+.showroom-intro h1 em {
+    color: var(--rw-gold);
+    font-style: italic;
+    font-weight: 400;
+}
+
+.showroom-intro__copy {
+    max-width: 48ch;
+    margin: 0.45rem auto 0;
+    color: rgba(184, 174, 160, 0.82);
+    font-size: 0.72rem;
+    line-height: 1.65;
+}
+
+.showroom-intro__hint {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-top: 0.4rem;
+    color: rgba(184, 174, 160, 0.5);
+    font-size: 0.53rem;
+    letter-spacing: 0.12em;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+.showroom-intro__hint svg {
+    flex: 0 0 auto;
+    color: var(--rw-gold);
+}
+
+/* ------------------------------------------------------------------ Shelf */
+
+/* The plaque belongs to the shelf: label above, slab below. The unit sits at
+   the bottom of the free space so leftover height becomes air above the
+   bottles instead of a gap that detaches the slab from the filters. */
+.shelf-unit {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.45rem;
+    min-width: 0;
+    min-height: 0;
+}
+
+.shelf-unit .shelf {
+    flex: 1 1 auto;
+}
+
+.shelf {
+    --rw-slab-h: clamp(8px, 0.74vw, 15px);
+    /* Keep bottle scale stable when shelf depth is reduced. */
+    --rw-bottle-reserve: clamp(28px, 8.8vw, 134px);
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 0 clamp(2.4rem, 4.6vw, 4.4rem);
+    isolation: isolate;
+}
+
+.shelf__ambience {
+    position: absolute;
+    inset: 4% 2% 12%;
+    z-index: 0;
+    border-radius: 50%;
+    background:
+        radial-gradient(ellipse at 50% 64%, rgba(202, 202, 202, 0.045), transparent 64%),
+        radial-gradient(ellipse at 50% 100%, rgba(178, 150, 112, 0.05), transparent 56%);
+    filter: blur(24px);
+    pointer-events: none;
+}
+
+.shelf__window {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+.shelf__track {
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    height: 100%;
+    transform: translate3d(calc(var(--shelf-indent, 0px) + var(--shelf-shift, 0px)), 0, 0);
+    transition: transform 0.46s var(--rw-ease);
+    touch-action: pan-y;
+    cursor: grab;
+}
+
+.shelf.no-slide .shelf__track {
+    transition: none;
+}
+
+.shelf.is-dragging .shelf__track {
+    transition: none;
+    cursor: grabbing;
+}
+
+.shelf__slot {
+    position: relative;
+    flex: 0 0 calc(100% / var(--shelf-cells, 3));
+    width: calc(100% / var(--shelf-cells, 3));
+    min-width: 0;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0 3px;
+    opacity: 0.52;
+    transform: scale(0.84);
+    transform-origin: 50% calc(100% - var(--rw-slab-h, 14px));
+    transition: opacity 0.36s ease, transform 0.42s var(--rw-ease);
+}
+
+.shelf__slot[hidden] {
+    display: none !important;
+}
+
+/* Cells outside the previous/active/next window stay mounted but invisible. */
+.shelf__slot.is-off {
+    opacity: 0;
+    transform: scale(0.66);
+    pointer-events: none;
+    visibility: hidden;
+    transition: opacity 0.32s ease, transform 0.32s var(--rw-ease), visibility 0s linear 0.32s;
+}
+
+.shelf__slot.is-active {
+    z-index: 3;
+    opacity: 1;
+    transform: scale(1);
+}
+
+.shelf__slot.is-active.is-off {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+    visibility: visible;
+    transition-delay: 0s;
+}
+
+/* ------------------------------------------------------------------ Bottle */
+
+.bottle {
+    --rw-bottle-base: 80.7%;
+    --rw-bottle-base-ratio: 0.807;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    color: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.bottle__halo {
+    position: absolute;
+    left: 50%;
+    bottom: 6%;
+    width: 128%;
+    height: 84%;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(214, 214, 214, 0.12), transparent 66%);
+    filter: blur(10px);
+    opacity: 0;
+    transition: opacity 0.36s ease;
+    pointer-events: none;
+}
+
+.shelf__slot.is-active .bottle__halo {
+    opacity: 1;
+}
+
+.bottle__media {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    max-height: calc(100% - var(--rw-bottle-reserve) + var(--rw-slab-h));
+    overflow: hidden;
+    perspective: 900px;
+    perspective-origin: 50% calc(100% - var(--rw-slab-h, 14px));
+    -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 12%, #000 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 12%, #000 100%);
+    mask-composite: intersect;
+}
+
+/* Contact shadow where the bottle meets the shelf surface. */
+.bottle__media::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: var(--rw-slab-h);
+    z-index: 2;
+    width: 62%;
+    height: 14px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.6), transparent 72%);
+    filter: blur(4px);
+    opacity: 0.55;
+    transition: opacity 0.36s ease, transform 0.36s var(--rw-ease);
+}
+
+.shelf__slot.is-active .bottle__media::after {
+    opacity: 0.9;
+    transform: translateX(-50%) scale(1.18);
+}
+
+/* Each packshot's measured base ratio keeps the visible bottle, not its plinth, on the shelf. */
+.bottle__media img {
+    position: relative;
+    z-index: 1;
+    width: auto;
+    height: calc((100% - var(--rw-slab-h, 14px)) / var(--rw-bottle-base-ratio, 0.807));
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    object-position: 50% 0;
+    border-radius: 6px;
+    clip-path: inset(0 0 calc(100% - var(--rw-bottle-base, 80.7%)) 0);
+    filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.55)) brightness(0.86) saturate(0.95);
+    transform: rotateY(var(--rw-tilt, 0deg)) translateZ(var(--rw-lift, 0)) scale(var(--rw-scale, 0.98));
+    transform-origin: 50% var(--rw-bottle-base, 80.7%);
+    transition: transform 0.5s var(--rw-ease), filter 0.4s ease;
+    user-select: none;
+}
+
+.shelf__slot.is-active .bottle {
+    --rw-scale: 1.05;
+}
+
+.shelf__slot.is-active .bottle__media img {
+    filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.62)) brightness(1.05) saturate(1);
+}
+
+/* Desktop hover and keyboard focus turn the bottle toward a front-facing
+   label view. The image itself is never distorted beyond a perspective tilt. */
+@media (hover: hover) {
+    .bottle:hover {
+        --rw-tilt: -16deg;
+        --rw-lift: 18px;
+        --rw-scale: 1.09;
+    }
+
+    .bottle:hover .bottle__media img {
+        filter: drop-shadow(0 22px 28px rgba(0, 0, 0, 0.62)) brightness(1.1) saturate(1.02);
+    }
+
+    .bottle:hover .bottle__media::after {
+        opacity: 0.9;
+        transform: translateX(-50%) scale(1.22);
+    }
+}
+
+.bottle:focus-visible {
+    outline: 2px solid var(--rw-gold);
+    outline-offset: 4px;
+}
+
+.bottle:focus-visible {
+    --rw-tilt: -16deg;
+    --rw-lift: 18px;
+    --rw-scale: 1.09;
+}
+
+/* ------------------------------------------------------------------ Plaque */
+
+.shelf-plaque {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    margin: 0;
+    color: rgba(184, 174, 160, 0.6);
+    font-family: var(--rw-font-ui);
+    font-size: 0.5rem;
+    letter-spacing: 0.22em;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.shelf-plaque__name {
+    color: var(--rw-gold-bright);
+    font-size: 0.56rem;
+    letter-spacing: 0.28em;
+}
+
+.shelf-plaque__collection,
+.shelf-plaque__price {
+    position: relative;
+    padding-left: 0.85rem;
+}
+
+.shelf-plaque__collection::before,
+.shelf-plaque__price::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: rgba(198, 163, 106, 0.5);
+    transform: translateY(-50%);
+}
+
+.shelf__slot.is-active .bottle {
+    --rw-scale: 1.05;
+}
+
+/* Touch has no hover, so the active bottle keeps the preview pose. */
+@media (hover: none) {
+    .shelf__slot.is-active .bottle {
+        --rw-tilt: -10deg;
+        --rw-lift: 8px;
+        --rw-scale: 1.05;
+    }
+}
+
+/* ------------------------------------------------------------------ Arrows */
+
+.shelf__arrow {
+    position: absolute;
+    top: 44%;
+    z-index: 6;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(34px, 3vw, 44px);
+    height: clamp(34px, 3vw, 44px);
+    padding: 0;
+    border: 1px solid rgba(198, 163, 106, 0.28);
+    border-radius: 50%;
+    background: rgba(16, 10, 7, 0.55);
+    color: rgba(244, 240, 232, 0.72);
+    transform: translateY(-50%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+}
+
+.shelf__arrow--prev {
+    left: 0;
+}
+
+.shelf__arrow--next {
+    right: 0;
+}
+
+.shelf__arrow:hover:not(:disabled) {
+    border-color: rgba(228, 196, 141, 0.7);
+    background: rgba(198, 163, 106, 0.14);
+    color: var(--rw-gold-bright);
+}
+
+.shelf__arrow:disabled,
+.shelf__arrow[aria-disabled='true'] {
+    border-color: rgba(198, 163, 106, 0.1);
+    background: rgba(16, 10, 7, 0.3);
+    color: rgba(244, 240, 232, 0.22);
+    cursor: default;
+}
+
+.shelf__arrow:focus-visible {
+    outline: 2px solid var(--rw-gold);
+    outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------ Shelf slab */
+
+.shelf__slab {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    height: var(--rw-slab-h);
+    pointer-events: none;
+}
+
+.shelf__slab img {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    filter: drop-shadow(0 7px 12px rgba(230, 169, 92, 0.28));
+    user-select: none;
+}
+
+.shelf__empty {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    color: rgba(184, 174, 160, 0.72);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.shelf__empty[hidden] {
+    display: none !important;
+}
+
+/* ------------------------------------------------------------------ Filters */
+
+.shelf-filters {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(0.3rem, 0.8vh, 0.55rem);
+    min-height: 0;
+}
+
+.shelf-filters__label {
+    color: rgba(206, 192, 170, 0.66);
+    font-size: 0.48rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+}
+
+.shelf-filters__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.32rem, 0.9vw, 0.7rem);
+    max-width: 100%;
+}
+
+.filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.42rem clamp(0.7rem, 1.4vw, 1rem);
+    border: 1px solid rgba(198, 163, 106, 0.22);
+    border-radius: 999px;
+    background: rgba(20, 13, 9, 0.52);
+    color: rgba(244, 240, 232, 0.68);
+    font-family: var(--rw-font-ui);
+    font-size: 0.56rem;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.filter-chip:hover {
+    border-color: rgba(198, 163, 106, 0.55);
+    color: var(--rw-ivory);
+}
+
+.filter-chip.is-active {
+    border-color: rgba(228, 196, 141, 0.85);
+    background: rgba(198, 163, 106, 0.16);
+    color: var(--rw-gold-bright);
+    box-shadow: 0 0 0 1px rgba(198, 163, 106, 0.18), 0 6px 22px rgba(198, 140, 64, 0.16);
+}
+
+.filter-chip:focus-visible {
+    outline: 2px solid var(--rw-gold);
+    outline-offset: 2px;
+}
+
+.filter-chip__count {
+    color: rgba(198, 163, 106, 0.62);
+    font-family: var(--rw-font-display);
+    font-size: 0.74rem;
+    letter-spacing: 0;
+    line-height: 1;
+}
+
+.filter-chip.is-active .filter-chip__count {
+    color: var(--rw-gold-bright);
+}
+
+/* ------------------------------------------------------------------ Mobile tab bar (Option A) */
+
+.mobile-tabbar {
+    display: none;
+}
+
+/* ------------------------------------------------------------------ Responsive */
+
+@media (max-width: 1199.98px) {
+    .showroom-stage {
+        padding-inline: clamp(1rem, 2.4vw, 2rem);
+    }
+
+    .shelf {
+        padding-inline: clamp(2.2rem, 4vw, 3.2rem);
+    }
+}
+
+@media (max-width: 767.98px) {
+    :root {
+        --rw-tabbar-h: 60px;
+    }
+
+    body.showroom-body {
+        padding-bottom: calc(var(--rw-tabbar-h) + env(safe-area-inset-bottom));
+    }
+
+    body.showroom-body .site-footer {
+        display: none;
+    }
+
+    .showroom-stage {
+        gap: 0.3rem;
+        padding: 0.45rem 0.55rem 0.35rem;
+    }
+
+    .showroom-intro {
+        max-width: 100%;
+    }
+
+    .showroom-intro h1 {
+        font-size: clamp(1.55rem, 7vw, 2.1rem);
+    }
+
+    .showroom-intro__copy {
+        max-width: 34ch;
+        margin-top: 0.3rem;
+        font-size: 0.62rem;
+        line-height: 1.55;
+    }
+
+    .showroom-intro__hint {
+        margin-top: 0.25rem;
+        font-size: 0.46rem;
+        letter-spacing: 0.08em;
+    }
+
+    .showroom-intro__hint svg {
+        display: none;
+    }
+
+    .shelf-unit {
+        justify-content: center;
+    }
+
+    .shelf-unit .shelf {
+        flex: 0 1 auto;
+        height: clamp(240px, 50vh, 400px);
+        max-height: 100%;
+    }
+
+    .shelf {
+        padding-inline: 2.1rem;
+    }
+
+    /* On a narrow screen the three-cell window leaves each cell roughly 100px
+       wide. The active bottle is allowed to bleed past its cell so it reads as
+       the hero object while its neighbours stay as dimmed peeks. */
+    .shelf__slot.is-active .bottle__media {
+        width: 150%;
+        margin-inline: -25%;
+    }
+
+    .shelf__slot {
+        flex-basis: calc(100% / var(--shelf-cells, 3));
+        width: calc(100% / var(--shelf-cells, 3));
+        padding: 0 2px;
+    }
+
+    .shelf__arrow {
+        width: 32px;
+        height: 32px;
+        top: 42%;
+    }
+
+    .shelf__arrow--prev {
+        left: 0;
+    }
+
+    .shelf__arrow--next {
+        right: 0;
+    }
+
+    .shelf-plaque {
+        gap: 0.4rem;
+        font-size: 0.46rem;
+        letter-spacing: 0.16em;
+    }
+
+    .shelf-plaque__name {
+        font-size: 0.5rem;
+        letter-spacing: 0.2em;
+    }
+
+    .shelf-plaque__collection {
+        display: none;
+    }
+
+    .shelf__slab {
+        border-radius: 1px;
+    }
+
+    .shelf-filters {
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .shelf-filters__label {
+        display: none;
+    }
+
+    .shelf-filters__row {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 0.34rem;
+        overflow-x: auto;
+        padding: 0.15rem 0.1rem 0.3rem;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
+    }
+
+    .shelf-filters__row::-webkit-scrollbar {
+        display: none;
+    }
+
+    .filter-chip {
+        flex: 0 0 auto;
+        padding: 0.46rem 0.72rem;
+        font-size: 0.5rem;
+        letter-spacing: 0.1em;
+        scroll-snap-align: start;
+    }
+
+    .mobile-tabbar {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 58;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        height: calc(var(--rw-tabbar-h) + env(safe-area-inset-bottom));
+        padding-bottom: env(safe-area-inset-bottom);
+        border-top: 1px solid rgba(198, 163, 106, 0.22);
+        background: linear-gradient(0deg, rgba(8, 5, 3, 0.98), rgba(19, 12, 8, 0.92));
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        transition: opacity 0.25s ease;
+    }
+
+    .mobile-tabbar__item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: rgba(184, 174, 160, 0.58);
+        font-family: var(--rw-font-ui);
+        font-size: 0.48rem;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        transition: color 0.2s ease;
+    }
+
+    .mobile-tabbar__item.is-current {
+        color: var(--rw-gold-bright);
+    }
+
+    .mobile-tabbar__item.is-current svg {
+        filter: drop-shadow(0 0 7px rgba(228, 196, 141, 0.45));
+    }
+
+    .mobile-tabbar__item:focus-visible {
+        outline: 2px solid var(--rw-gold);
+        outline-offset: -3px;
+    }
+
+    body.showroom-body.is-overlay-open .mobile-tabbar {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    body.showroom-body.is-overlay-open .glass-layer {
+        bottom: 0;
+    }
+}
+
+@media (max-height: 660px) and (min-width: 768px) {
+    .showroom-intro__copy,
+    .showroom-intro__hint {
+        display: none;
+    }
+
+    .showroom-stage {
+        padding-block: 0.5rem;
+    }
+}
+
+@media (max-height: 600px) {
+    .showroom-intro__copy,
+    .showroom-intro__hint {
+        display: none;
+    }
+
+    .showroom-stage {
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        gap: 0.2rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .showroom-main,
+    .shelf__slot,
+    .bottle__media img,
+    .shelf__track,
+    .bottle__halo,
+    .mobile-tabbar {
+        transition: none !important;
+    }
+
+    .bottle:hover,
+    .bottle:focus-visible {
+        --rw-tilt: 0deg;
+        --rw-lift: 0;
+    }
+}
