@@ -319,6 +319,65 @@ class BankTransferPaymentTest extends TestCase
         $this->assertSame($path, $order->payment_proof_path);
     }
 
+    #[Test]
+    public function admin_payment_review_routes_block_guests_and_non_admins_and_allow_authorised_admin(): void
+    {
+        $order = $this->bankOrder();
+        $this->postProof($order);
+
+        // Guest denied (401)
+        $this->getJson(route('admin.payments.index'))->assertUnauthorized();
+        $this->postJson(route('admin.payments.approve', $order))->assertUnauthorized();
+
+        // Non-admin authenticated user denied (403)
+        $regularUser = \App\Models\User::factory()->create(['email' => 'customer@example.com']);
+        config()->set('ruwah.payments.bank_transfer.admin_emails', ['admin@ruwahfragrances.com']);
+
+        $this->actingAs($regularUser)
+            ->getJson(route('admin.payments.index'))
+            ->assertForbidden();
+
+        $this->actingAs($regularUser)
+            ->postJson(route('admin.payments.approve', $order))
+            ->assertForbidden();
+
+        // Authorised admin allowed
+        $admin = \App\Models\User::factory()->create(['email' => 'admin@ruwahfragrances.com']);
+
+        $this->actingAs($admin)
+            ->getJson(route('admin.payments.index'))
+            ->assertOk()
+            ->assertJsonPath('orders.0.number', $order->number);
+
+        $this->actingAs($admin)
+            ->get(route('admin.payments.proof', $order))
+            ->assertOk();
+
+        $this->actingAs($admin)
+            ->postJson(route('admin.payments.approve', $order))
+            ->assertOk()
+            ->assertJsonPath('payment_status', Order::PAYMENT_PAID)
+            ->assertJsonPath('fulfilment_ready', true);
+
+        $this->assertSame(Order::PAYMENT_PAID, $order->fresh()->payment_status);
+    }
+
+    #[Test]
+    public function optional_iban_renders_only_when_configured_via_environment(): void
+    {
+        $order = $this->bankOrder();
+
+        config()->set('ruwah.payments.bank_transfer.iban', null);
+        $this->get(route('order.payment', ['order' => $order->number, 'token' => $order->token]))
+            ->assertOk()
+            ->assertDontSee('Copy IBAN');
+
+        config()->set('ruwah.payments.bank_transfer.iban', 'PK00TEST0000000000000000');
+        $this->get(route('order.payment', ['order' => $order->number, 'token' => $order->token]))
+            ->assertOk()
+            ->assertSee('PK00TEST0000000000000000');
+    }
+
     private function variant(): ProductVariant
     {
         return ProductVariant::where('sku', 'RUW-AURA-STD')->firstOrFail();

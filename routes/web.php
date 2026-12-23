@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\PaymentReviewController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CollectionController;
@@ -41,6 +42,13 @@ Route::post('/order/{order}/payment-proof', [PaymentController::class, 'storePro
 Route::get('/order/{order}/payment-proof', [PaymentController::class, 'proof'])
     ->middleware('throttle:60,1')
     ->name('order.payment.proof.show');
+
+Route::prefix('admin/payments')->name('admin.payments.')->group(function () {
+    Route::get('/', [PaymentReviewController::class, 'index'])->name('index');
+    Route::get('/{order}/proof', [PaymentReviewController::class, 'proof'])->name('proof');
+    Route::post('/{order}/approve', [PaymentReviewController::class, 'approve'])->name('approve');
+    Route::post('/{order}/reject', [PaymentReviewController::class, 'reject'])->name('reject');
+});
 
 Route::get('/the-world-of-ruwah', [PageController::class, 'world'])->name('world');
 Route::get('/connect', [PageController::class, 'connect'])->name('connect');

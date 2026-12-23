@@ -4,6 +4,7 @@
 @section('page', 'payment')
 
 @php
+    $brand = config('ruwah.brand');
     $status = $order->payment_status;
     $isPaid = $status === \App\Models\Order::PAYMENT_PAID;
     $isUnderReview = $status === \App\Models\Order::PAYMENT_UNDER_REVIEW;
@@ -18,10 +19,10 @@
 @section('content')
     <main class="page-main" id="main-content">
         <div class="page-shell page-shell--narrow">
-            <div class="page-heading payment-heading">
+            <div class="page-heading payment-heading checkout-heading">
                 <p class="eyebrow">Manual bank transfer</p>
                 <h1>Complete your payment</h1>
-                <p>Transfer the exact amount below, then upload a screenshot of the receipt. Your order is not processed until our team has received and verified the payment.</p>
+                <p>Transfer the exact amount using the bank details below. Once transferred, upload your payment receipt for verification. Your order will proceed after our team confirms the payment.</p>
             </div>
 
             <div class="payment-status payment-status--{{ $status }}" role="status" aria-live="polite">
@@ -71,6 +72,15 @@
                                 <button type="button" class="copy-btn" data-copy aria-label="Copy account number">Copy</button>
                             </dd>
                         </div>
+                        @if (! empty($bank['iban']))
+                            <div class="bank-row bank-row--number">
+                                <dt>IBAN</dt>
+                                <dd>
+                                    <span class="bank-number" data-copy-value>{{ $bank['iban'] }}</span>
+                                    <button type="button" class="copy-btn" data-copy aria-label="Copy IBAN">Copy</button>
+                                </dd>
+                            </div>
+                        @endif
                         <div class="bank-row">
                             <dt>Amount due</dt>
                             <dd>
@@ -86,16 +96,16 @@
                             </dd>
                         </div>
                     </dl>
-                    <p class="bank-note">Use your order reference as the transfer note where your bank allows it. Transfer the exact amount — underpayments delay verification.</p>
+                    <p class="bank-note">Please ensure the transferred amount matches the amount due. Any short payment may delay verification.</p>
                 </section>
 
                 <aside class="glass-card bank-summary" aria-labelledby="bank-summary-title">
-                    <h2 id="bank-summary-title">What happens next</h2>
+                    <h2 id="bank-summary-title">What happens next?</h2>
                     <ol class="bank-steps">
-                        <li>Transfer <strong>{{ $order->currency }} {{ number_format($order->total) }}</strong> to the account above.</li>
-                        <li>Upload a screenshot or photo of the transfer receipt below.</li>
-                        <li>Our team checks it against the bank statement. You will see the status change to <strong>Payment verified</strong> once confirmed.</li>
-                        <li>Your order is prepared for delivery only after verification.</li>
+                        <li><strong>Transfer payment</strong> — Transfer {{ $order->currency }} {{ number_format($order->total) }} to the official RUWAH bank account.</li>
+                        <li><strong>Upload payment receipt</strong> — Submit a clear screenshot of your transaction confirmation.</li>
+                        <li><strong>Payment verification</strong> — Our team verifies the transaction against the bank statement.</li>
+                        <li><strong>Order processing</strong> — After successful verification, your order moves to preparation and delivery.</li>
                     </ol>
                     <a href="{{ route('order.show', ['order' => $order->number, 'token' => $order->token]) }}" class="text-link">View your order</a>
                 </aside>
@@ -128,7 +138,7 @@
                         <div class="proof-upload">
                             <label for="proof" class="proof-upload__label">
                                 <span class="proof-upload__title">Upload payment receipt</span>
-                                <span class="proof-upload__hint">JPEG, PNG or WebP · up to {{ $maxMb }} MB</span>
+                                <span class="proof-upload__hint">JPEG · PNG · WEBP · MAX {{ $maxMb }} MB</span>
                             </label>
                             <input
                                 id="proof"
@@ -141,7 +151,7 @@
                                 @class(['is-invalid' => $errors->has('proof')])
                                 aria-describedby="proof-help proof-error"
                             >
-                            <p id="proof-help" class="proof-help">A screenshot of the transfer confirmation is enough. Make sure the amount, date and account number are readable.</p>
+                            <p id="proof-help" class="proof-help">Ensure the transaction amount, date and reference are clearly visible.</p>
                             @error('proof')<p class="field-error" id="proof-error">{{ $message }}</p>@enderror
                             <p class="field-error" id="proof-client-error" data-proof-error hidden></p>
                         </div>
@@ -151,7 +161,9 @@
                             <p data-proof-name></p>
                         </div>
 
-                        <button type="submit" class="btn-ruwah btn-ruwah--solid" data-proof-submit>Submit receipt for review</button>
+                        <p class="checkout-help">Having trouble with your payment? Contact our support team on <a href="{{ $brand['whatsapp_url'] }}" target="_blank" rel="noopener noreferrer" class="text-link">WhatsApp</a>.</p>
+
+                        <button type="submit" class="btn-ruwah btn-ruwah--solid btn-block" data-proof-submit>Submit receipt for review</button>
                         <p class="proof-disclaimer">Uploading a receipt does not confirm payment. Our team verifies the transfer manually before your order is processed.</p>
                     </form>
                 @endif

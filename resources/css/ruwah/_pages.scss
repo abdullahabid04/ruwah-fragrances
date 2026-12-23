@@ -141,6 +141,64 @@
 
 /* ------------------------------------------------------------------ Checkout */
 
+.checkout-heading {
+    text-align: center;
+    margin-inline: auto;
+}
+
+.checkout-heading h1 em {
+    color: var(--rw-gold-bright);
+    font-style: italic;
+}
+
+.checkout-heading > p:last-child {
+    margin-inline: auto;
+}
+
+.payment-option__title-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.payment-badge {
+    padding: 0.12rem 0.48rem;
+    border-radius: 4px;
+    background: rgba(185, 150, 85, 0.22);
+    color: var(--rw-gold-bright);
+    font-style: normal;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.checkout-submit {
+    margin-top: 1.25rem;
+}
+
+.checkout-help {
+    margin-top: 0.75rem;
+    text-align: center;
+    font-size: 0.76rem;
+    color: var(--rw-taupe);
+}
+
+.checkout-summary__links {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.1rem;
+}
+
+.checkout-edit-cart {
+    background: none;
+    border: 0;
+    border-bottom: 1px solid rgba(185, 150, 85, 0.4);
+    padding: 0 0 2px;
+}
+
 .checkout-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);

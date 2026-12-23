@@ -31,6 +31,8 @@ return [
             'bank_name' => env('RUWAH_BANK_NAME', 'Bank Alfalah'),
             'account_title' => env('RUWAH_BANK_ACCOUNT_TITLE', 'SHUJA UR REHMAN'),
             'account_number' => env('RUWAH_BANK_ACCOUNT_NUMBER', '09561006807744'),
+            'iban' => env('RUWAH_BANK_IBAN'),
+            'admin_emails' => array_values(array_filter(array_map('trim', explode(',', (string) env('RUWAH_ADMIN_EMAILS', ''))))),
             'proof_disk' => env('RUWAH_PAYMENT_PROOF_DISK', 'local'),
             'proof_directory' => 'payment-proofs',
             'max_proof_kb' => (int) env('RUWAH_PAYMENT_PROOF_MAX_KB', 5120),
