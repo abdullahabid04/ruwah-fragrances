@@ -18,20 +18,19 @@ class EditorialPageTest extends TestCase
     }
 
     #[Test]
-    public function editorial_route_renders_ruwah_scent_stories_with_draft_articles_and_explore_more_at_bottom(): void
+    public function editorial_route_renders_ruwah_scent_stories_in_two_column_layout_with_explore_more_sidebar(): void
     {
         $response = $this->get('/editorial');
 
         $response->assertOk()
             ->assertSee('Scent Stories')
+            ->assertSee('editorial-layout', false)
+            ->assertSee('editorial-main', false)
+            ->assertSee('editorial-sidebar', false)
             ->assertSee('What is Sillage in Perfume?')
             ->assertSee('Editorial Draft')
-            ->assertSeeInOrder([
-                'What is Sillage in Perfume?',
-                'How to Choose a Signature Scent',
-                'Explore More',
-                'Topic: All',
-            ])
+            ->assertSee('Explore More')
+            ->assertSee('Topic: All')
             ->assertDontSee('Scents N Stories')
             ->assertDontSee('Dark Raven');
     }
