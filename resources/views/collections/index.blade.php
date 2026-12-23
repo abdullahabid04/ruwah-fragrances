@@ -9,9 +9,9 @@
             <div class="collections-hero__backdrop" aria-hidden="true">
                 <img
                     src="{{ asset('images/collections/collections-hero.webp') }}"
-                    alt=""
-                    width="1408"
-                    height="768"
+                    alt="RUWAH Fragrances — AURA, IGNITE, VOGUE and PRIME"
+                    width="1920"
+                    height="1080"
                     loading="eager"
                     fetchpriority="high"
                 >
