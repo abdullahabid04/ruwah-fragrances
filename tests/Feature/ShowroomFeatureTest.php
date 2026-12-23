@@ -38,6 +38,8 @@ class ShowroomFeatureTest extends TestCase
         $response->assertSee('World of RUWAH');
         $response->assertSee('Editorial');
         $response->assertSee('data-active-product-meta', false);
+        $response->assertDontSee('data-shelf-plaque', false);
+        $response->assertDontSee('data-filter-row', false);
         $response->assertSee('Shipping &amp; Delivery', false);
         $response->assertSee('Returns &amp; Exchange', false);
         $response->assertSee('FAQs');

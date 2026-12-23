@@ -1160,29 +1160,20 @@ function activeSlotProduct(shelf) {
  * single plaque directly above the shelf.
  */
 function updatePlaque(shelf) {
-    const name = qs('[data-plaque-name]');
-    const collection = qs('[data-plaque-collection]');
-    const price = qs('[data-plaque-price]');
     const metaName = qs('[data-meta-name]');
+    const metaCollection = qs('[data-meta-collection]');
     const metaPrice = qs('[data-meta-price]');
     const metaNotes = qs('[data-meta-notes]');
     const metaAudience = qs('[data-meta-audience]');
 
     const product = activeSlotProduct(shelf);
 
-    if (name) {
-        name.textContent = product?.name || '';
-    }
-    if (collection) {
-        collection.textContent = product?.collection || '';
-        collection.hidden = !product;
-    }
-    if (price) {
-        price.textContent = product?.priceFormatted || '';
-        price.hidden = !product;
-    }
     if (metaName) {
         metaName.textContent = product?.name || '';
+    }
+    if (metaCollection) {
+        metaCollection.textContent = product?.collection || '';
+        metaCollection.hidden = !product?.collection;
     }
     if (metaPrice) {
         metaPrice.textContent = product?.priceFormatted || '';

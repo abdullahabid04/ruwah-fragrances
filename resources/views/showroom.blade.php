@@ -62,43 +62,24 @@
             @php $activeProduct = $products[$initialActive] ?? ($products[0] ?? null); @endphp
 
             <div class="shelf-unit">
-                <p class="shelf-plaque" data-shelf-plaque>
-                    <span class="shelf-plaque__name" data-plaque-name>{{ $activeProduct['name'] ?? '' }}</span>
-                    <span class="shelf-plaque__collection" data-plaque-collection>{{ $activeProduct['collection'] ?? '' }}</span>
-                    <span class="shelf-plaque__price" data-plaque-price>{{ $activeProduct['priceFormatted'] ?? '' }}</span>
-                </p>
-
                 @include('partials.shelf', ['products' => $products, 'initialActive' => $initialActive])
             </div>
 
-            <nav class="shelf-filters" aria-label="Active fragrance details and collection filters" data-filters>
-                <div class="shelf-active-meta" data-active-product-meta>
-                    <div class="shelf-active-meta__primary">
-                        <span class="shelf-active-meta__name" data-meta-name>{{ $activeProduct['name'] ?? '' }}</span>
-                        <span class="shelf-active-meta__sep" aria-hidden="true">·</span>
-                        <span class="shelf-active-meta__price" data-meta-price>{{ $activeProduct['priceFormatted'] ?? '' }}</span>
-                        <span class="shelf-active-meta__audience" data-meta-audience @if(empty($activeProduct['audience'])) hidden @endif>{{ !empty($activeProduct['audience']) ? 'For '.$activeProduct['audience'] : '' }}</span>
-                    </div>
-                    <p class="shelf-active-meta__notes" data-meta-notes @if(empty($activeProduct['notes'])) hidden @endif>
-                        @if(!empty($activeProduct['notes']))
-                            Main Notes: {{ implode(' · ', array_slice($activeProduct['notes'], 0, 4)) }}
-                        @endif
-                    </p>
+            <div class="shelf-active-meta" data-active-product-meta>
+                <div class="shelf-active-meta__primary">
+                    <span class="shelf-active-meta__name" data-meta-name>{{ $activeProduct['name'] ?? '' }}</span>
+                    <span class="shelf-active-meta__sep" aria-hidden="true">·</span>
+                    <span class="shelf-active-meta__collection" data-meta-collection @if(empty($activeProduct['collection'])) hidden @endif>{{ $activeProduct['collection'] ?? '' }}</span>
+                    <span class="shelf-active-meta__sep" aria-hidden="true">·</span>
+                    <span class="shelf-active-meta__price" data-meta-price>{{ $activeProduct['priceFormatted'] ?? '' }}</span>
+                    <span class="shelf-active-meta__audience" data-meta-audience @if(empty($activeProduct['audience'])) hidden @endif>{{ !empty($activeProduct['audience']) ? 'For '.$activeProduct['audience'] : '' }}</span>
                 </div>
-                <div class="shelf-filters__row" data-filter-row>
-                    @foreach ($filters as $filter)
-                        <button
-                            type="button"
-                            class="filter-chip {{ $filter['slug'] === $initialFilter ? 'is-active' : '' }}"
-                            data-filter="{{ $filter['slug'] }}"
-                            aria-pressed="{{ $filter['slug'] === $initialFilter ? 'true' : 'false' }}"
-                        >
-                            <span class="filter-chip__label">{{ $filter['label'] }}</span>
-                            <span class="filter-chip__count">{{ str_pad((string) $filter['count'], 2, '0', STR_PAD_LEFT) }}</span>
-                        </button>
-                    @endforeach
-                </div>
-            </nav>
+                <p class="shelf-active-meta__notes" data-meta-notes @if(empty($activeProduct['notes'])) hidden @endif>
+                    @if(!empty($activeProduct['notes']))
+                        Main Notes: {{ implode(' · ', array_slice($activeProduct['notes'], 0, 4)) }}
+                    @endif
+                </p>
+            </div>
 
             <p class="sr-only" aria-live="polite" data-shelf-status></p>
         </div>
@@ -109,10 +90,10 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-5v-6h-4v6H5a1 1 0 01-1-1v-8z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
             <span>Home</span>
         </a>
-        <button type="button" class="mobile-tabbar__item" data-collections-jump aria-label="Browse collections">
+        <a href="{{ route('collections.index') }}" class="mobile-tabbar__item">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
             <span>Collections</span>
-        </button>
+        </a>
         <a href="{{ route('world') }}" class="mobile-tabbar__item">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.4"/><path d="M4 12h16M12 4c2.2 2.2 3.3 5 3.3 8s-1.1 5.8-3.3 8c-2.2-2.2-3.3-5-3.3-8s1.1-5.8 3.3-8z" stroke="currentColor" stroke-width="1.2"/></svg>
             <span>World</span>
