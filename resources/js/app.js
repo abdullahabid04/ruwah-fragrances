@@ -11,11 +11,13 @@ import '@fontsource/manrope/latin-700.css';
 
 import { initChrome, initShowroomPage } from './showroom';
 import { initPaymentPage } from './payment';
+import { initCollectionsPage } from './collections';
 
 function boot() {
     initChrome();
     initShowroomPage();
     initPaymentPage();
+    initCollectionsPage();
 }
 
 if (document.readyState === 'loading') {

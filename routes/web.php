@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\CollectionController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PageController;
@@ -16,7 +17,8 @@ Route::get('/product/{product}/reviews', [ReviewController::class, 'index'])->na
 Route::post('/product/{product}/reviews', [ReviewController::class, 'store'])
     ->middleware('throttle:5,1')
     ->name('product.reviews.store');
-Route::get('/collections', [ShowroomController::class, 'index'])->name('collections.index');
+Route::get('/collections', [CollectionController::class, 'index'])->name('collections.index');
+Route::get('/collections/product/{product}', [CollectionController::class, 'show'])->name('collections.product');
 Route::get('/collections/{collection}', [ShowroomController::class, 'collection'])->name('collection.show');
 Route::get('/editorial', [PageController::class, 'editorial'])->name('editorial.index');
 
