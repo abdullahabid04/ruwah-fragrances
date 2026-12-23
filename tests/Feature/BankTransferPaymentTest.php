@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Order;
 use App\Models\PaymentReview;
 use App\Models\ProductVariant;
+use App\Models\User;
 use Database\Seeders\CatalogueSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -330,7 +331,7 @@ class BankTransferPaymentTest extends TestCase
         $this->postJson(route('admin.payments.approve', $order))->assertUnauthorized();
 
         // Non-admin authenticated user denied (403)
-        $regularUser = \App\Models\User::factory()->create(['email' => 'customer@example.com']);
+        $regularUser = User::factory()->create(['email' => 'customer@example.com']);
         config()->set('ruwah.payments.bank_transfer.admin_emails', ['admin@ruwahfragrances.com']);
 
         $this->actingAs($regularUser)
@@ -342,7 +343,7 @@ class BankTransferPaymentTest extends TestCase
             ->assertForbidden();
 
         // Authorised admin allowed
-        $admin = \App\Models\User::factory()->create(['email' => 'admin@ruwahfragrances.com']);
+        $admin = User::factory()->create(['email' => 'admin@ruwahfragrances.com']);
 
         $this->actingAs($admin)
             ->getJson(route('admin.payments.index'))

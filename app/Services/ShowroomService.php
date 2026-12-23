@@ -10,6 +10,7 @@ use Illuminate\Support\Collection;
 class ShowroomService
 {
     public function __construct(private readonly ReviewService $reviews) {}
+
     /**
      * The owner-approved showroom filters (v1.4). Vintage Series remains
      * source evidence only and is intentionally not a top-level filter.
