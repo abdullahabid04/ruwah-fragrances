@@ -106,9 +106,15 @@ class ShowroomFeatureTest extends TestCase
         $response = $this->get('/');
 
         $response->assertDontSee('Inactive Test Product');
+        $response->assertDontSee('collections-menu', false);
+        $response->assertDontSee('nav-dropdown__toggle', false);
+
+        $collections = $this->get('/collections');
+        $collections->assertOk();
+        $collections->assertDontSee('Inactive Test Product');
         $this->assertMatchesRegularExpression(
-            '/data-collection-link="wild-series"[\s\S]*?<span>Wild Series<\/span>\s*<span class="nav-dropdown__count">02<\/span>/',
-            $response->content(),
+            '/data-series-filter="wild-series"[\s\S]*?Wild Series\s*<span>2<\/span>/',
+            $collections->content(),
         );
     }
 
