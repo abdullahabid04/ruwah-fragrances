@@ -6,18 +6,20 @@
 @section('content')
     <main class="page-main" id="main-content">
         <section class="collections-hero" aria-label="RUWAH Fragrances Collections">
-            <div class="collections-hero__inner">
-                <div class="collections-hero__copy">
-                    <p class="eyebrow">House of RUWAH</p>
-                    <h1>Collections</h1>
-                    <p class="collections-hero__sub">Explore our signature series — composed for presence, longevity, and character.</p>
-                </div>
-                <div class="collections-hero__lineup" aria-hidden="true">
-                    <img src="{{ asset('images/products/aura-480.webp') }}" alt="" width="480" height="480" loading="eager">
-                    <img src="{{ asset('images/products/ignite-480.webp') }}" alt="" width="480" height="480" loading="eager" class="is-hero-center">
-                    <img src="{{ asset('images/products/vogue-480.webp') }}" alt="" width="480" height="480" loading="eager" class="is-hero-center">
-                    <img src="{{ asset('images/products/prime-480.webp') }}" alt="" width="480" height="480" loading="eager">
-                </div>
+            <div class="collections-hero__backdrop" aria-hidden="true">
+                <img
+                    src="{{ asset('images/collections/collections-hero.webp') }}"
+                    alt=""
+                    width="1408"
+                    height="768"
+                    loading="eager"
+                    fetchpriority="high"
+                >
+                <div class="collections-hero__scrim"></div>
+            </div>
+            <div class="collections-hero__footer">
+                <p class="eyebrow">House of RUWAH</p>
+                <h1>Collections</h1>
             </div>
         </section>
 
