@@ -1,3 +1,107 @@
+/* ------------------------------------------------------------------ World of RUWAH v2.0 (AEH-05) */
+
+.world-section {
+    margin-bottom: clamp(2.4rem, 4.5vw, 3.8rem);
+}
+
+.world-section p + p {
+    margin-top: 1rem;
+}
+
+.world-signature {
+    margin-top: 1.3rem !important;
+    color: var(--rw-gold) !important;
+    font-family: var(--rw-font-display);
+    font-size: 1.3rem;
+    letter-spacing: 0.04em;
+}
+
+.world-founder__lead {
+    font-family: var(--rw-font-display);
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--rw-gold-bright) !important;
+    margin-bottom: 1rem;
+}
+
+.world-founder__closing {
+    color: var(--rw-ivory) !important;
+    font-weight: 500;
+}
+
+.world-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+    margin-top: 1.4rem;
+}
+
+.world-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem;
+    margin-top: 1.4rem;
+}
+
+.world-pillar,
+.world-belief {
+    padding: 1.35rem 1.3rem;
+    border: 1px solid rgba(185, 150, 85, 0.24);
+    border-radius: 12px;
+    background: var(--rw-charcoal);
+}
+
+.world-pillar h3,
+.world-belief h3 {
+    font-family: var(--rw-font-display);
+    font-size: 1.35rem;
+    color: var(--rw-ivory);
+    margin-bottom: 0.55rem;
+}
+
+.world-pillar p,
+.world-belief p {
+    font-size: 0.88rem;
+    color: var(--rw-taupe);
+    line-height: 1.65;
+}
+
+.world-quote--gold {
+    margin: clamp(2.5rem, 5vw, 4rem) 0;
+    padding: clamp(2rem, 4vw, 3rem) clamp(1.2rem, 3vw, 2.5rem);
+    border-top: 1px solid rgba(185, 150, 85, 0.35);
+    border-bottom: 1px solid rgba(185, 150, 85, 0.35);
+    text-align: center;
+}
+
+.world-quote--gold p {
+    margin: 0;
+    font-family: var(--rw-font-display);
+    font-size: clamp(1.7rem, 3.2vw, 2.55rem);
+    font-style: italic;
+    line-height: 1.25;
+    color: var(--rw-gold-bright);
+}
+
+.world-section__outro {
+    margin-top: 1.4rem !important;
+    color: var(--rw-ivory) !important;
+}
+
+.world-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 2rem;
+}
+
+@media (max-width: 767.98px) {
+    .world-grid-2,
+    .world-grid-3 {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* ------------------------------------------------------------------ Editorial pages */
 
 .page-main {
