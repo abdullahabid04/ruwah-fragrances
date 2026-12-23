@@ -566,14 +566,16 @@
 }
 
 .world-quote.world-quote--gold {
-    margin: clamp(2.8rem, 6vw, 4.8rem) auto;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1040px, calc(100vw - 2.5rem));
+    margin: clamp(2.8rem, 6vw, 4.8rem) 0;
     padding: clamp(2.6rem, 5vw, 4rem) clamp(1rem, 2.5vw, 2rem);
     border-left: 0;
     border-top: 1px solid rgba(185, 150, 85, 0.38);
     border-bottom: 1px solid rgba(185, 150, 85, 0.38);
     text-align: center;
-    width: min(1080px, calc(100vw - 2.5rem));
-    align-self: center;
 }
 
 .world-quote__statement {
