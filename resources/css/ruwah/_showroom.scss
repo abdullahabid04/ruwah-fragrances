@@ -106,8 +106,8 @@ body.showroom-body {
 
 .showroom-intro h1 {
     margin: 0;
-    font-size: clamp(1.9rem, 3.4vw, 3.1rem);
-    line-height: 1;
+    font-size: clamp(2.35rem, 4.1vw, 3.75rem);
+    line-height: 1.02;
     letter-spacing: -0.01em;
 }
 
@@ -118,22 +118,23 @@ body.showroom-body {
 }
 
 .showroom-intro__copy {
-    max-width: 48ch;
-    margin: 0.45rem auto 0;
-    color: rgba(184, 174, 160, 0.82);
-    font-size: 0.72rem;
-    line-height: 1.65;
+    max-width: 52ch;
+    margin: 0.5rem auto 0;
+    color: rgba(210, 202, 190, 0.9);
+    font-size: clamp(0.88rem, 1.05vw, 1rem);
+    line-height: 1.6;
 }
 
 .showroom-intro__hint {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.4rem;
-    margin-top: 0.4rem;
-    color: rgba(184, 174, 160, 0.5);
-    font-size: 0.53rem;
-    letter-spacing: 0.12em;
+    gap: 0.45rem;
+    margin-top: 0.45rem;
+    color: rgba(183, 174, 162, 0.76);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
     line-height: 1.5;
     text-transform: uppercase;
 }
@@ -716,20 +717,20 @@ body.showroom-body {
     }
 
     .showroom-intro h1 {
-        font-size: clamp(1.55rem, 7vw, 2.1rem);
+        font-size: clamp(1.85rem, 7.6vw, 2.45rem);
     }
 
     .showroom-intro__copy {
-        max-width: 34ch;
-        margin-top: 0.3rem;
-        font-size: 0.62rem;
-        line-height: 1.55;
+        max-width: 36ch;
+        margin-top: 0.35rem;
+        font-size: 0.8rem;
+        line-height: 1.5;
     }
 
     .showroom-intro__hint {
-        margin-top: 0.25rem;
-        font-size: 0.46rem;
-        letter-spacing: 0.08em;
+        margin-top: 0.28rem;
+        font-size: 0.6rem;
+        letter-spacing: 0.1em;
     }
 
     .showroom-intro__hint svg {
