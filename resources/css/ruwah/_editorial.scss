@@ -80,18 +80,22 @@
 
 .editorial-explore__tags {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: stretch;
     gap: 0.5rem;
 }
 
 .editorial-tag-pill {
-    padding: 0.45rem 0.9rem;
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.52rem 0.95rem;
     border: 1px solid rgba(185, 150, 85, 0.28);
-    border-radius: 999px;
+    border-radius: 8px;
     background: var(--rw-charcoal);
     color: var(--rw-taupe);
     font-family: var(--rw-font-ui);
-    font-size: 0.82rem;
+    font-size: 0.84rem;
     font-weight: 500;
     transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
 }
