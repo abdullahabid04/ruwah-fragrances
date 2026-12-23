@@ -12,12 +12,14 @@ import '@fontsource/manrope/latin-700.css';
 import { initChrome, initShowroomPage } from './showroom';
 import { initPaymentPage } from './payment';
 import { initCollectionsPage } from './collections';
+import { initEditorialPage } from './editorial';
 
 function boot() {
     initChrome();
     initShowroomPage();
     initPaymentPage();
     initCollectionsPage();
+    initEditorialPage();
 }
 
 if (document.readyState === 'loading') {

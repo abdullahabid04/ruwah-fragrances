@@ -4,6 +4,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CollectionController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\EditorialController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PaymentController;
@@ -20,7 +21,8 @@ Route::post('/product/{product}/reviews', [ReviewController::class, 'store'])
 Route::get('/collections', [CollectionController::class, 'index'])->name('collections.index');
 Route::get('/collections/product/{product}', [CollectionController::class, 'show'])->name('collections.product');
 Route::get('/collections/{collection}', [ShowroomController::class, 'collection'])->name('collection.show');
-Route::get('/editorial', [PageController::class, 'editorial'])->name('editorial.index');
+Route::get('/editorial', [EditorialController::class, 'index'])->name('editorial.index');
+Route::get('/editorial/{slug}', [EditorialController::class, 'show'])->name('editorial.show');
 
 Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
 Route::post('/cart', [CartController::class, 'store'])->name('cart.store');

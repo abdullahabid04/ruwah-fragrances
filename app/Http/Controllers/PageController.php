@@ -17,19 +17,6 @@ class PageController extends Controller
         ]);
     }
 
-    public function editorial()
-    {
-        return view('pages.world', [
-            'meta' => [
-                'title' => 'Editorial — Scent Stories | RUWAH Fragrances',
-                'description' => 'Scent Stories and fragrance education from RUWAH Fragrances.',
-                'canonical' => url('/editorial'),
-                'image' => asset('images/products/ignite.webp'),
-                'type' => 'website',
-            ],
-        ]);
-    }
-
     public function connect()
     {
         return view('pages.connect', [
