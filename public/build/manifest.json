@@ -64,12 +64,12 @@
     "src": "node_modules/@fontsource/manrope/files/manrope-latin-700-normal.woff2"
   },
   "resources/css/app.scss": {
-    "file": "assets/app-Djf01kiZ.css",
+    "file": "assets/app-B-ZMlmaH.css",
     "src": "resources/css/app.scss",
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-iOu1vevJ.js",
+    "file": "assets/app-1nbdW9bH.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,

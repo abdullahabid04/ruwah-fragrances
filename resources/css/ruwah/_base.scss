@@ -264,6 +264,13 @@ button {
 
 .nav-dropdown {
     position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+}
+
+.nav-dropdown__toggle {
+    padding: 0.35rem 0.2rem;
 }
 
 .nav-dropdown__toggle svg {
@@ -395,9 +402,16 @@ button {
     white-space: nowrap;
 }
 
-.site-footer__motto {
-    color: rgba(198, 163, 106, 0.68);
-    letter-spacing: 0.3em;
+.site-footer__closing {
+    margin: 0;
+    color: rgba(185, 150, 85, 0.85);
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+}
+
+.site-footer__closing span {
+    margin: 0 0.35rem;
+    opacity: 0.55;
 }
 
 .site-footer__links {

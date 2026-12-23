@@ -31,8 +31,19 @@ class ShowroomFeatureTest extends TestCase
         $response = $this->get('/');
 
         $response->assertOk();
-        $response->assertSee('RUWAH Fragrances');
-        $response->assertSee('Presence');
+        $response->assertSee('THE RUWAH SHOWROOM');
+        $response->assertSee('Ruwah Fragrances');
+        $response->assertSee('More than a fragrance. An expression of who you are.');
+        $response->assertSee('SELECT A FRAGRANCE TO DISCOVER ITS STORY');
+        $response->assertSee('World of RUWAH');
+        $response->assertSee('Editorial');
+        $response->assertSee('data-active-product-meta', false);
+        $response->assertSee('Shipping &amp; Delivery', false);
+        $response->assertSee('Returns &amp; Exchange', false);
+        $response->assertSee('FAQs');
+        $response->assertSee('Instagram');
+        $response->assertSee('Presence, Refined.');
+        $response->assertSee('2026 RUWAH FRAGRANCES');
         $response->assertSee('data-shelf', false);
     }
 

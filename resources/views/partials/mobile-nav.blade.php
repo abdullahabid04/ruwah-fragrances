@@ -13,12 +13,14 @@
 
         <nav class="mobile-nav__links" aria-label="Mobile navigation">
             <a href="{{ route('showroom') }}">Home</a>
-            <p class="mobile-nav__label">Collections</p>
+            <a href="{{ route('collections.index') }}">Collections</a>
+            <p class="mobile-nav__label">Series</p>
             @foreach ($navCollections as $collection)
                 <a href="{{ route('collection.show', $collection['slug']) }}" data-collection-link="{{ $collection['slug'] }}">{{ $collection['label'] }}</a>
             @endforeach
             <span class="mobile-nav__divider" aria-hidden="true"></span>
-            <a href="{{ route('world') }}">The World of Ruwah</a>
+            <a href="{{ route('world') }}">World of RUWAH</a>
+            <a href="{{ route('editorial.index') }}">Editorial</a>
             <a href="{{ route('connect') }}">Connect</a>
         </nav>
 

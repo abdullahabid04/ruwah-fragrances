@@ -1,6 +1,14 @@
 @php
     $cartCount = $globalCart['count'] ?? 0;
-    $current = request()->routeIs('showroom') ? 'home' : (request()->routeIs('world') ? 'world' : (request()->routeIs('connect') ? 'connect' : null));
+    $current = request()->routeIs('showroom')
+        ? 'home'
+        : (request()->routeIs('collections.*', 'collection.show')
+            ? 'collections'
+            : (request()->routeIs('world')
+                ? 'world'
+                : (request()->routeIs('editorial.*')
+                    ? 'editorial'
+                    : (request()->routeIs('connect') ? 'connect' : null))));
 @endphp
 <header class="site-header" data-site-header>
     <div class="site-header__inner">
@@ -12,11 +20,14 @@
             <a href="{{ route('showroom') }}" class="primary-nav__link {{ $current === 'home' ? 'is-current' : '' }}" @if($current === 'home') aria-current="page" @endif>Home</a>
 
             <div class="nav-dropdown" data-dropdown>
-                <button type="button" class="primary-nav__link nav-dropdown__toggle" data-dropdown-toggle aria-expanded="false" aria-controls="collections-menu">
-                    Collections
+                <a href="{{ route('collections.index') }}" class="primary-nav__link {{ $current === 'collections' ? 'is-current' : '' }}" @if($current === 'collections') aria-current="page" @endif>Collections</a>
+                <button type="button" class="primary-nav__link nav-dropdown__toggle" data-dropdown-toggle aria-expanded="false" aria-controls="collections-menu" aria-label="Toggle collections menu">
                     <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </button>
                 <div class="nav-dropdown__menu" id="collections-menu" data-dropdown-menu hidden>
+                    <a href="{{ route('collections.index') }}" class="nav-dropdown__item">
+                        <span>All Collections</span>
+                    </a>
                     @foreach ($navCollections as $collection)
                         <a href="{{ route('collection.show', $collection['slug']) }}" class="nav-dropdown__item" data-collection-link="{{ $collection['slug'] }}">
                             <span>{{ $collection['label'] }}</span>
@@ -26,7 +37,8 @@
                 </div>
             </div>
 
-            <a href="{{ route('world') }}" class="primary-nav__link {{ $current === 'world' ? 'is-current' : '' }}" @if($current === 'world') aria-current="page" @endif>The World of Ruwah</a>
+            <a href="{{ route('world') }}" class="primary-nav__link {{ $current === 'world' ? 'is-current' : '' }}" @if($current === 'world') aria-current="page" @endif>World of RUWAH</a>
+            <a href="{{ route('editorial.index') }}" class="primary-nav__link {{ $current === 'editorial' ? 'is-current' : '' }}" @if($current === 'editorial') aria-current="page" @endif>Editorial</a>
             <a href="{{ route('connect') }}" class="primary-nav__link {{ $current === 'connect' ? 'is-current' : '' }}" @if($current === 'connect') aria-current="page" @endif>Connect</a>
         </nav>
 

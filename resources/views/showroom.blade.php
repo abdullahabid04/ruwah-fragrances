@@ -50,12 +50,12 @@
 
         <div class="showroom-stage">
             <header class="showroom-intro">
-                <p class="eyebrow">The RUWAH Showroom</p>
-                <h1>Presence, <em>Redefined.</em></h1>
-                <p class="showroom-intro__copy">One illuminated shelf. {{ $productCount }} creations composed to be worn, not merely smelled.</p>
+                <p class="eyebrow">THE RUWAH SHOWROOM</p>
+                <h1>Ruwah Fragrances</h1>
+                <p class="showroom-intro__copy">More than a fragrance. An expression of who you are.</p>
                 <p class="showroom-intro__hint">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 12h8M12 8l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    Drag, swipe or use the arrows — select a bottle to open it
+                    SELECT A FRAGRANCE TO DISCOVER ITS STORY
                 </p>
             </header>
 
@@ -71,8 +71,20 @@
                 @include('partials.shelf', ['products' => $products, 'initialActive' => $initialActive])
             </div>
 
-            <nav class="shelf-filters" aria-label="Filter the shelf by collection" data-filters>
-                <span class="shelf-filters__label" aria-hidden="true">Collections</span>
+            <nav class="shelf-filters" aria-label="Active fragrance details and collection filters" data-filters>
+                <div class="shelf-active-meta" data-active-product-meta>
+                    <div class="shelf-active-meta__primary">
+                        <span class="shelf-active-meta__name" data-meta-name>{{ $activeProduct['name'] ?? '' }}</span>
+                        <span class="shelf-active-meta__sep" aria-hidden="true">·</span>
+                        <span class="shelf-active-meta__price" data-meta-price>{{ $activeProduct['priceFormatted'] ?? '' }}</span>
+                        <span class="shelf-active-meta__audience" data-meta-audience @if(empty($activeProduct['audience'])) hidden @endif>{{ !empty($activeProduct['audience']) ? 'For '.$activeProduct['audience'] : '' }}</span>
+                    </div>
+                    <p class="shelf-active-meta__notes" data-meta-notes @if(empty($activeProduct['notes'])) hidden @endif>
+                        @if(!empty($activeProduct['notes']))
+                            Main Notes: {{ implode(' · ', array_slice($activeProduct['notes'], 0, 4)) }}
+                        @endif
+                    </p>
+                </div>
                 <div class="shelf-filters__row" data-filter-row>
                     @foreach ($filters as $filter)
                         <button

@@ -1005,14 +1005,16 @@ function updatePlaque(shelf) {
     const name = qs('[data-plaque-name]');
     const collection = qs('[data-plaque-collection]');
     const price = qs('[data-plaque-price]');
-
-    if (!name) {
-        return;
-    }
+    const metaName = qs('[data-meta-name]');
+    const metaPrice = qs('[data-meta-price]');
+    const metaNotes = qs('[data-meta-notes]');
+    const metaAudience = qs('[data-meta-audience]');
 
     const product = activeSlotProduct(shelf);
 
-    name.textContent = product?.name || '';
+    if (name) {
+        name.textContent = product?.name || '';
+    }
     if (collection) {
         collection.textContent = product?.collection || '';
         collection.hidden = !product;
@@ -1020,6 +1022,22 @@ function updatePlaque(shelf) {
     if (price) {
         price.textContent = product?.priceFormatted || '';
         price.hidden = !product;
+    }
+    if (metaName) {
+        metaName.textContent = product?.name || '';
+    }
+    if (metaPrice) {
+        metaPrice.textContent = product?.priceFormatted || '';
+    }
+    if (metaNotes) {
+        const notes = Array.isArray(product?.notes) ? product.notes.slice(0, 4) : [];
+        metaNotes.textContent = notes.length ? `Main Notes: ${notes.join(' · ')}` : '';
+        metaNotes.hidden = notes.length === 0;
+    }
+    if (metaAudience) {
+        const audience = product?.audience || '';
+        metaAudience.textContent = audience ? `For ${audience}` : '';
+        metaAudience.hidden = !audience;
     }
 }
 

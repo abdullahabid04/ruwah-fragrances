@@ -552,6 +552,66 @@ body.showroom-body {
     min-height: 0;
 }
 
+.shelf-active-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.16rem;
+    text-align: center;
+    margin-bottom: 0.15rem;
+}
+
+.shelf-active-meta__primary {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.45rem;
+}
+
+.shelf-active-meta__name {
+    font-family: var(--rw-font-display);
+    font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--rw-ivory);
+    line-height: 1.1;
+}
+
+.shelf-active-meta__sep {
+    color: var(--rw-gold);
+    opacity: 0.65;
+}
+
+.shelf-active-meta__price {
+    font-family: var(--rw-font-ui);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--rw-gold-bright);
+    font-variant-numeric: tabular-nums;
+}
+
+.shelf-active-meta__audience {
+    font-family: var(--rw-font-ui);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rw-taupe);
+    padding-left: 0.35rem;
+    border-left: 1px solid rgba(185, 150, 85, 0.3);
+}
+
+.shelf-active-meta__notes {
+    margin: 0;
+    font-family: var(--rw-font-ui);
+    font-size: 0.66rem;
+    color: var(--rw-taupe);
+    letter-spacing: 0.04em;
+    line-height: 1.35;
+}
+
 .shelf-filters__label {
     color: rgba(206, 192, 170, 0.66);
     font-size: 0.48rem;
@@ -739,7 +799,19 @@ body.showroom-body {
 
     .shelf-filters {
         align-items: stretch;
-        gap: 0;
+        gap: 0.2rem;
+    }
+
+    .shelf-active-meta__name {
+        font-size: 0.95rem;
+    }
+
+    .shelf-active-meta__price {
+        font-size: 0.7rem;
+    }
+
+    .shelf-active-meta__notes {
+        font-size: 0.58rem;
     }
 
     .shelf-filters__label {
