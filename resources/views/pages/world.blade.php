@@ -62,7 +62,7 @@
             </section>
 
             <blockquote class="world-quote world-quote--gold">
-                <p>A fragrance is more than what you wear. It is part of what you leave behind.</p>
+                <p class="world-quote__statement">A fragrance is more than what you wear.<br>It is part of what you leave behind.</p>
             </blockquote>
 
             <section class="world-section" aria-labelledby="world-presence">
