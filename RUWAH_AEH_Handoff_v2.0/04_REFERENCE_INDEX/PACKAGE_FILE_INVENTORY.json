@@ -1,0 +1,122 @@
+[
+  {
+    "path": "00_START_HERE/AEH_MASTER_PROMPT.md",
+    "bytes": 17565,
+    "sha256": "1b1d59bc775de7e08727dbc7587b9bea8a585b2aca15be718c2d343bca0300e9"
+  },
+  {
+    "path": "00_START_HERE/README.md",
+    "bytes": 3686,
+    "sha256": "a1181d6f4f28c01d343199b920f1da4a9c3faf8a8e9e69721ca80a9b723c5489"
+  },
+  {
+    "path": "01_AEH_PROMPTS/AEH-00_REPOSITORY_AND_SOURCE_AUDIT.md",
+    "bytes": 2918,
+    "sha256": "0551f90a80b3c8b720f6e06fd10cfa4802a8ff56c75332a6a6fa7712abb1d92f"
+  },
+  {
+    "path": "01_AEH_PROMPTS/AEH-01_GLOBAL_DESIGN_SYSTEM.md",
+    "bytes": 2782,
+    "sha256": "f04be4637b168add11fdc42c85e79e9fa52902eb57dca47d3002ae71026b4678"
+  },
+  {
+    "path": "01_AEH_PROMPTS/AEH-02_HOMEPAGE_UPDATES.md",
+    "bytes": 2913,
+    "sha256": "49427bf86cbf7e3edc1806769d312ec8920c200a842aaa76cf7ded6f616d1670"
+  },
+  {
+    "path": "01_AEH_PROMPTS/AEH-03_HOMEPAGE_POPUP_REVIEWS.md",
+    "bytes": 2771,
+    "sha256": "f51dba496164d33291fca04c0dd147e2b2e239cc44a9bae20e3bba9a2be66f0a"
+  },
+  {
+    "path": "01_AEH_PROMPTS/AEH-04_COLLECTIONS_PAGE_REDESIGN.md",
+    "bytes": 3457,
+    "sha256": "d83b9dadd87197d120b40a1a0119a3623107382f4ae9d81077461aa2323c6bce"
+  },
+  {
+    "path": "01_AEH_PROMPTS/AEH-05_WORLD_OF_RUWAH_PAGE.md",
+    "bytes": 2368,
+    "sha256": "6f9d56f2143d24cfa29965b318b2c454536ae120ac52834e4e35e99fc7143a9c"
+  },
+  {
+    "path": "01_AEH_PROMPTS/AEH-06_EDITORIAL_SCENT_STORIES_BLOG.md",
+    "bytes": 3037,
+    "sha256": "0206c0da98c98d9477984cdebeaf1fc39102e7a714d9c350ae6a11f2f276bd02"
+  },
+  {
+    "path": "01_AEH_PROMPTS/AEH-07_CHECKOUT_AND_BANK_TRANSFER.md",
+    "bytes": 3111,
+    "sha256": "951b06aa20ce4338cfe714a8e8ced0c9e7d65570780ced7f54d445f4d6578f11"
+  },
+  {
+    "path": "01_AEH_PROMPTS/AEH-08_VARIANT_COMMERCE_INTEGRATION.md",
+    "bytes": 2245,
+    "sha256": "dc8d0685cfc0ad8e9ccf0486d3b68d687e24126021ae11a0ce5756b269b1897f"
+  },
+  {
+    "path": "01_AEH_PROMPTS/AEH-09_INTEGRATION_REGRESSION_AND_RELEASE_QA.md",
+    "bytes": 3063,
+    "sha256": "d84eea669e597f9843b494f579399173ff6d36ae23698995f908e5dc530b0e25"
+  },
+  {
+    "path": "02_OWNER_DOCUMENTS/Home Page.docx",
+    "bytes": 1819072,
+    "sha256": "6eb6b1f18c1c8ec337e68ebdc19e92b984c10d1b026806dce92e5cbf748370d4"
+  },
+  {
+    "path": "02_OWNER_DOCUMENTS/The World of RUWAH Content_Guide.docx",
+    "bytes": 31853,
+    "sha256": "423ca3d56a4e33a8d6c43460a3a4e6a4170cdb7c7616ca791cb10f7f4c1b62c9"
+  },
+  {
+    "path": "03_VISUAL_REFERENCES/01_ALICE_SCENTS_COLLECTION_PRODUCT/01_alice_scents_homepage_hero.webp",
+    "bytes": 104128,
+    "sha256": "3051939a145f8b1b7421f496edc64b85dda01d8371492e367a9967bea03d514f"
+  },
+  {
+    "path": "03_VISUAL_REFERENCES/01_ALICE_SCENTS_COLLECTION_PRODUCT/02_alice_scents_collections_overview.webp",
+    "bytes": 90798,
+    "sha256": "9c1c41035a65df2cb37a8ddca3ee3a6124fb2d841766d1e8e9d11404f2b5930b"
+  },
+  {
+    "path": "03_VISUAL_REFERENCES/01_ALICE_SCENTS_COLLECTION_PRODUCT/03_alice_scents_collections_product_grid.webp",
+    "bytes": 72152,
+    "sha256": "479dd6189e0172ed2167907b8c766396fc041f511c3a4cb8b72c48c511321053"
+  },
+  {
+    "path": "03_VISUAL_REFERENCES/01_ALICE_SCENTS_COLLECTION_PRODUCT/04_alice_scents_product_detail_dark_raven.webp",
+    "bytes": 75422,
+    "sha256": "4401f4b8e3c838c10af7e1219e3e05f53d3d2c1fcb5919137305ae4e4f0af5b3"
+  },
+  {
+    "path": "03_VISUAL_REFERENCES/01_ALICE_SCENTS_COLLECTION_PRODUCT/05_alice_scents_product_detail_reviews_section.webp",
+    "bytes": 83604,
+    "sha256": "770c649c9d4ec54bdf85d7f68973b67324cff09d1d0332a02197dd60bd28ed3d"
+  },
+  {
+    "path": "03_VISUAL_REFERENCES/01_ALICE_SCENTS_COLLECTION_PRODUCT/06_alice_scents_reviews_summary_and_cards.webp",
+    "bytes": 97610,
+    "sha256": "85d27609a7a170bf415bb4bca8d0d4ecdd6b691ad99854ee3e5f3e7eac645713"
+  },
+  {
+    "path": "03_VISUAL_REFERENCES/02_SCENT_STORIES_EDITORIAL_BLOG/07_scent_stories_blog_featured_article.webp",
+    "bytes": 107696,
+    "sha256": "a6112ca0f34a271af5f08a1c806462cd2b60fd71f63e5bf6aa6b76e1179cf290"
+  },
+  {
+    "path": "03_VISUAL_REFERENCES/02_SCENT_STORIES_EDITORIAL_BLOG/08_scent_stories_blog_article_grid.webp",
+    "bytes": 129360,
+    "sha256": "a6ea951439756b44126acd9a691fe43f42a1b3b8073ea89b7b48567d0dd42439"
+  },
+  {
+    "path": "04_REFERENCE_INDEX/OWNER_DOCUMENT_TRACEABILITY.md",
+    "bytes": 905,
+    "sha256": "1db04b2a153bcb44091c9412a2d507623cebe46f346a750f3d04767e685f3a5e"
+  },
+  {
+    "path": "04_REFERENCE_INDEX/VISUAL_REFERENCE_MANIFEST.md",
+    "bytes": 2270,
+    "sha256": "6bd4413181068ce64a8dcaad3caeae073772c865bdfc0c0253e6ee180c2b2d12"
+  }
+]
