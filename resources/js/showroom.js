@@ -830,6 +830,164 @@ function populateOverlay(product) {
     if (form) {
         form.dataset.productId = String(product.id);
     }
+
+    renderOverlayReviews(product);
+    setOverlayView('details', { focus: false });
+}
+
+let overlayReviewIndex = 0;
+let overlayReviewItems = [];
+let overlayWheelLocked = false;
+
+function starGlyphs(rating) {
+    const filled = Math.max(0, Math.min(5, Math.round(Number(rating) || 0)));
+    return '★'.repeat(filled) + '☆'.repeat(5 - filled);
+}
+
+function setOverlayView(mode, { focus = true } = {}) {
+    const detailsPane = qs('[data-overlay-view="details"]');
+    const reviewsPane = qs('[data-overlay-view="reviews"]');
+    const detailsScroller = qs('[data-overlay-details]');
+
+    if (!detailsPane || !reviewsPane) {
+        return;
+    }
+
+    const showReviews = mode === 'reviews';
+    detailsPane.hidden = showReviews;
+    reviewsPane.hidden = !showReviews;
+
+    if (detailsScroller) {
+        detailsScroller.scrollTop = 0;
+    }
+
+    if (focus) {
+        const target = showReviews
+            ? qs('[data-overlay-reviews-back]', reviewsPane)
+            : qs('[data-overlay-reviews-open]', detailsPane);
+        target?.focus({ preventScroll: true });
+    }
+}
+
+function updateOverlayReviewStep() {
+    const list = qs('[data-reviews-list]');
+    const step = qs('[data-reviews-step]');
+    const prev = qs('[data-reviews-prev]');
+    const next = qs('[data-reviews-next]');
+    const total = overlayReviewItems.length;
+
+    if (step) {
+        step.textContent = total ? `${overlayReviewIndex + 1} / ${total}` : '0 / 0';
+    }
+    if (prev) {
+        prev.disabled = overlayReviewIndex <= 0;
+    }
+    if (next) {
+        next.disabled = overlayReviewIndex >= total - 1;
+    }
+
+    if (list) {
+        const cards = qsa('[data-review-card]', list);
+        cards.forEach((card, idx) => {
+            card.classList.toggle('is-active', idx === overlayReviewIndex);
+        });
+        const activeCard = cards[overlayReviewIndex];
+        if (activeCard) {
+            activeCard.scrollIntoView({
+                behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+                block: 'nearest',
+            });
+        }
+    }
+}
+
+function stepOverlayReview(delta) {
+    if (!overlayReviewItems.length) {
+        return;
+    }
+    const next = Math.min(Math.max(overlayReviewIndex + delta, 0), overlayReviewItems.length - 1);
+    if (next !== overlayReviewIndex) {
+        overlayReviewIndex = next;
+        updateOverlayReviewStep();
+    }
+}
+
+function renderOverlayReviews(product) {
+    const summary = product.reviews || {};
+    const items = Array.isArray(summary.items) ? summary.items : [];
+    overlayReviewItems = items;
+    overlayReviewIndex = 0;
+
+    setText('[data-reviews-heading]', `What people say about ${product.name || 'this fragrance'}`);
+    setText('[data-reviews-avg]', summary.average ? Number(summary.average).toFixed(1) : '—');
+    setText('[data-reviews-stars]', starGlyphs(summary.average || 0));
+    setText('[data-reviews-count]', `${summary.count || 0} ${(summary.count || 0) === 1 ? 'review' : 'reviews'}`);
+
+    const badge = qs('[data-reviews-placeholder-badge]');
+    if (badge) {
+        badge.hidden = !summary.isPlaceholder;
+    }
+
+    const notice = qs('[data-reviews-notice]');
+    if (notice) {
+        notice.textContent = summary.notice || '';
+        notice.hidden = !summary.notice;
+    }
+
+    const bars = qs('[data-reviews-bars]');
+    if (bars) {
+        bars.replaceChildren();
+        (summary.distribution || []).forEach((row) => {
+            const line = element('div', 'glass-reviews__bar-row');
+            const label = element('span', 'glass-reviews__bar-label', `${row.stars}★`);
+            const track = element('span', 'glass-reviews__bar-track');
+            const fill = element('span', 'glass-reviews__bar-fill');
+            fill.style.width = `${Math.max(0, Math.min(100, Number(row.percent) || 0))}%`;
+            track.append(fill);
+            const count = element('span', 'glass-reviews__bar-count', String(row.count ?? 0));
+            line.append(label, track, count);
+            bars.append(line);
+        });
+    }
+
+    const list = qs('[data-reviews-list]');
+    if (list) {
+        list.replaceChildren();
+        items.forEach((item, index) => {
+            const card = element('article', `glass-review-card${index === 0 ? ' is-active' : ''}`);
+            card.dataset.reviewCard = String(index);
+
+            const head = element('div', 'glass-review-card__head');
+            const stars = element('span', 'glass-review-card__stars', starGlyphs(item.rating));
+            stars.setAttribute('aria-label', `${item.rating} out of 5 stars`);
+            const date = element('span', 'glass-review-card__date', item.date || '');
+            head.append(stars, date);
+
+            const title = element('h4', 'glass-review-card__title', item.title || '');
+            const body = element('p', 'glass-review-card__body', item.body || '');
+            const author = element('p', 'glass-review-card__author', item.author || '');
+
+            card.append(head, title, body, author);
+            list.append(card);
+        });
+    }
+
+    const form = qs('[data-review-form]');
+    const toggle = qs('[data-review-form-toggle]');
+    if (form) {
+        form.hidden = true;
+        form.reset();
+        form.dataset.reviewsUrl = product.reviewsUrl || `/product/${product.slug}/reviews`;
+        const err = qs('[data-review-form-error]', form);
+        const ok = qs('[data-review-form-success]', form);
+        if (err) err.hidden = true;
+        if (ok) ok.hidden = true;
+    }
+    if (toggle) {
+        toggle.setAttribute('aria-expanded', 'false');
+    }
+
+    updateOverlayReviewStep();
 }
 
 function openProduct(productId, { push = true, focus = true, returnFocus, deepLink = false } = {}) {
@@ -1691,6 +1849,45 @@ export function initChrome() {
             return;
         }
 
+        if (target.closest('[data-overlay-reviews-open]')) {
+            event.preventDefault();
+            setOverlayView('reviews');
+            return;
+        }
+
+        if (target.closest('[data-overlay-reviews-back]')) {
+            event.preventDefault();
+            setOverlayView('details');
+            return;
+        }
+
+        if (target.closest('[data-reviews-prev]')) {
+            event.preventDefault();
+            stepOverlayReview(-1);
+            return;
+        }
+
+        if (target.closest('[data-reviews-next]')) {
+            event.preventDefault();
+            stepOverlayReview(1);
+            return;
+        }
+
+        const reviewToggle = target.closest('[data-review-form-toggle]');
+        if (reviewToggle) {
+            event.preventDefault();
+            const form = qs('[data-review-form]');
+            if (form) {
+                const opening = form.hidden;
+                form.hidden = !opening;
+                reviewToggle.setAttribute('aria-expanded', opening ? 'true' : 'false');
+                if (opening) {
+                    qs('#overlay-review-name', form)?.focus({ preventScroll: true });
+                }
+            }
+            return;
+        }
+
         const searchSelection = target.closest('[data-search-select]');
 
         if (searchSelection) {
@@ -1789,4 +1986,70 @@ export function initChrome() {
 
 export function initShowroomPage() {
     initShowroom();
+
+    const reviewsList = qs('[data-reviews-list]');
+    if (reviewsList) {
+        reviewsList.addEventListener('wheel', (event) => {
+            if (!overlayReviewItems.length || Math.abs(event.deltaY) < 6) {
+                return;
+            }
+            event.preventDefault();
+            if (overlayWheelLocked) {
+                return;
+            }
+            overlayWheelLocked = true;
+            stepOverlayReview(event.deltaY > 0 ? 1 : -1);
+            window.setTimeout(() => {
+                overlayWheelLocked = false;
+            }, 320);
+        }, { passive: false });
+
+        reviewsList.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+                event.preventDefault();
+                stepOverlayReview(1);
+            } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+                event.preventDefault();
+                stepOverlayReview(-1);
+            }
+        });
+    }
+
+    const reviewForm = qs('[data-review-form]');
+    if (reviewForm) {
+        reviewForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const url = reviewForm.dataset.reviewsUrl;
+            const err = qs('[data-review-form-error]', reviewForm);
+            const ok = qs('[data-review-form-success]', reviewForm);
+            const submit = qs('[data-review-form-submit]', reviewForm);
+
+            if (!url) {
+                return;
+            }
+            if (err) err.hidden = true;
+            if (ok) ok.hidden = true;
+            if (submit) submit.disabled = true;
+
+            try {
+                const payload = Object.fromEntries(new FormData(reviewForm).entries());
+                const response = await axios.post(url, payload);
+                if (ok) {
+                    ok.textContent = response.data?.message || 'Thank you. Your review is awaiting moderation.';
+                    ok.hidden = false;
+                }
+                reviewForm.reset();
+            } catch (error) {
+                const errors = error?.response?.data?.errors;
+                const first = errors ? Object.values(errors)[0] : null;
+                const message = Array.isArray(first) ? first[0] : (error?.response?.data?.message || 'Please check your review details and try again.');
+                if (err) {
+                    err.textContent = message;
+                    err.hidden = false;
+                }
+            } finally {
+                if (submit) submit.disabled = false;
+            }
+        });
+    }
 }

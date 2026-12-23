@@ -9,6 +9,7 @@ use Illuminate\Support\Collection;
 
 class ShowroomService
 {
+    public function __construct(private readonly ReviewService $reviews) {}
     /**
      * The owner-approved showroom filters (v1.4). Vintage Series remains
      * source evidence only and is intentionally not a top-level filter.
@@ -38,7 +39,7 @@ class ShowroomService
             ->with([
                 'products' => fn ($query) => $query
                     ->active()
-                    ->with(['variants', 'images', 'notes'])
+                    ->with(['variants', 'images', 'notes', 'approvedReviews'])
                     ->orderBy('sort_order')
                     ->orderBy('name'),
             ])
@@ -173,6 +174,8 @@ class ShowroomService
             'imageAlt' => $gallery[0]['alt'] ?? $product->name,
             'imageBaseRatio' => (float) config('ruwah.product_image_base_ratios.'.$product->slug, config('ruwah.product_image_base_ratios.default')),
             'gallery' => $gallery,
+            'reviews' => $this->reviews->summaryFor($product),
+            'reviewsUrl' => '/product/'.$product->slug.'/reviews',
             'url' => '/product/'.$product->slug,
         ];
     }
@@ -182,7 +185,7 @@ class ShowroomService
      */
     public function overlayPayload(Product $product): array
     {
-        $product->loadMissing(['variants', 'images', 'notes', 'category']);
+        $product->loadMissing(['variants', 'images', 'notes', 'category', 'approvedReviews']);
 
         return $this->productPayload($product);
     }

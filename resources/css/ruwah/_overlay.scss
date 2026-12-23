@@ -692,3 +692,285 @@
             linear-gradient(152deg, #2a1c13, #120c08 60%, #0c0805);
     }
 }
+
+/* ------------------------------------------------------------------ In-place Reviews Mode (AEH-03) */
+
+.overlay-reviews-trigger {
+    margin-top: 0.65rem;
+    text-align: center;
+}
+
+.overlay-reviews-link {
+    padding: 0.15rem 0;
+    border: 0;
+    border-bottom: 1px solid rgba(185, 150, 85, 0.45);
+    background: none;
+    color: var(--rw-gold);
+    font-family: var(--rw-font-ui);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.overlay-reviews-link:hover {
+    color: var(--rw-gold-bright);
+    border-color: var(--rw-gold-bright);
+}
+
+.glass-reviews__topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    padding-right: 2.5rem;
+}
+
+.overlay-reviews-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0;
+    border: 0;
+    background: none;
+    color: var(--rw-ivory);
+    font-family: var(--rw-font-ui);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.18s ease;
+}
+
+.overlay-reviews-back:hover {
+    color: var(--rw-gold-bright);
+}
+
+.glass-reviews__badge {
+    padding: 0.2rem 0.55rem;
+    border: 1px solid rgba(185, 150, 85, 0.4);
+    border-radius: 999px;
+    background: rgba(185, 150, 85, 0.12);
+    color: var(--rw-gold-bright);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.glass-reviews__heading {
+    margin: 0 0 0.65rem;
+    font-family: var(--rw-font-display);
+    font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+    color: var(--rw-ivory);
+    line-height: 1.1;
+}
+
+.glass-reviews__notice {
+    margin: 0 0 0.9rem;
+    padding: 0.55rem 0.75rem;
+    border-left: 2px solid var(--rw-gold);
+    background: rgba(185, 150, 85, 0.08);
+    color: var(--rw-taupe);
+    font-size: 0.74rem;
+    line-height: 1.45;
+}
+
+.glass-reviews__summary {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.25rem;
+    align-items: center;
+    padding: 0.9rem 1rem;
+    border: 1px solid rgba(185, 150, 85, 0.22);
+    border-radius: 10px;
+    background: rgba(11, 9, 7, 0.55);
+    margin-bottom: 0.9rem;
+}
+
+.glass-reviews__score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    min-width: 78px;
+}
+
+.glass-reviews__avg {
+    font-family: var(--rw-font-display);
+    font-size: 2.3rem;
+    line-height: 1;
+    color: var(--rw-ivory);
+    font-variant-numeric: tabular-nums;
+}
+
+.glass-reviews__stars {
+    color: var(--rw-gold);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+}
+
+.glass-reviews__count {
+    color: var(--rw-taupe);
+    font-size: 0.68rem;
+}
+
+.glass-reviews__bars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.glass-reviews__bar-row {
+    display: grid;
+    grid-template-columns: 28px 1fr 22px;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.68rem;
+    color: var(--rw-taupe);
+}
+
+.glass-reviews__bar-track {
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(242, 238, 231, 0.1);
+    overflow: hidden;
+}
+
+.glass-reviews__bar-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--rw-gold);
+}
+
+.glass-reviews__controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.55rem;
+}
+
+.glass-reviews__step {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--rw-taupe);
+    font-variant-numeric: tabular-nums;
+}
+
+.glass-reviews__nav {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.glass-reviews__step-btn {
+    padding: 0.28rem 0.65rem;
+    border: 1px solid rgba(185, 150, 85, 0.32);
+    border-radius: 5px;
+    background: rgba(23, 19, 15, 0.7);
+    color: var(--rw-ivory);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.glass-reviews__step-btn:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+}
+
+.glass-reviews__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    max-height: 230px;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    padding-right: 0.25rem;
+    margin-bottom: 1rem;
+}
+
+.glass-review-card {
+    scroll-snap-align: start;
+    padding: 0.85rem 0.95rem;
+    border: 1px solid rgba(185, 150, 85, 0.18);
+    border-radius: 10px;
+    background: rgba(11, 9, 7, 0.5);
+    transition: border-color 0.2s ease;
+}
+
+.glass-review-card.is-active {
+    border-color: rgba(185, 150, 85, 0.55);
+}
+
+.glass-review-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.35rem;
+}
+
+.glass-review-card__stars {
+    color: var(--rw-gold);
+    font-size: 0.78rem;
+}
+
+.glass-review-card__date {
+    color: var(--rw-taupe);
+    font-size: 0.66rem;
+}
+
+.glass-review-card__title {
+    margin: 0 0 0.25rem;
+    font-family: var(--rw-font-ui);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--rw-ivory);
+}
+
+.glass-review-card__body {
+    margin: 0 0 0.4rem;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--rw-taupe);
+}
+
+.glass-review-card__author {
+    margin: 0;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--rw-ivory);
+}
+
+.glass-reviews__footer {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.glass-review-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(185, 150, 85, 0.2);
+}
+
+.glass-review-form__title {
+    font-family: var(--rw-font-display);
+    font-size: 1.25rem;
+    color: var(--rw-ivory);
+}
+
+.glass-review-form select {
+    width: 100%;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid rgba(185, 150, 85, 0.24);
+    border-radius: 5px;
+    background: rgba(11, 9, 7, 0.8);
+    color: var(--rw-ivory);
+    font-size: 0.82rem;
+}

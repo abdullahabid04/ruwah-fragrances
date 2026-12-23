@@ -6,11 +6,16 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\ShowroomController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [ShowroomController::class, 'index'])->name('showroom');
 Route::get('/product/{product}', [ShowroomController::class, 'product'])->name('product.show');
+Route::get('/product/{product}/reviews', [ReviewController::class, 'index'])->name('product.reviews.index');
+Route::post('/product/{product}/reviews', [ReviewController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('product.reviews.store');
 Route::get('/collections', [ShowroomController::class, 'index'])->name('collections.index');
 Route::get('/collections/{collection}', [ShowroomController::class, 'collection'])->name('collection.show');
 Route::get('/editorial', [PageController::class, 'editorial'])->name('editorial.index');

@@ -73,6 +73,18 @@ class Product extends Model
         return $this->hasMany(FragranceNote::class)->orderBy('sort_order');
     }
 
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(ProductReview::class)->latest('id');
+    }
+
+    public function approvedReviews(): HasMany
+    {
+        return $this->hasMany(ProductReview::class)
+            ->where('status', ProductReview::STATUS_APPROVED)
+            ->latest('id');
+    }
+
     public function scopeActive(Builder $query): Builder
     {
         return $query->where('status', 'active');
