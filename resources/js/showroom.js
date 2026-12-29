@@ -1180,8 +1180,11 @@ function updatePlaque(shelf) {
     }
     if (metaNotes) {
         const notes = Array.isArray(product?.notes) ? product.notes.slice(0, 4) : [];
-        metaNotes.textContent = notes.length ? `Main Notes: ${notes.join(' · ')}` : '';
-        metaNotes.hidden = notes.length === 0;
+        const hasNotes = notes.length > 0;
+        metaNotes.textContent = hasNotes ? `Main Notes: ${notes.join(' · ')}` : '\u00A0';
+        metaNotes.classList.toggle('is-empty', !hasNotes);
+        metaNotes.setAttribute('aria-hidden', hasNotes ? 'false' : 'true');
+        metaNotes.hidden = false;
     }
     if (metaAudience) {
         const audience = product?.audience || '';

@@ -74,9 +74,11 @@
                     <span class="shelf-active-meta__price" data-meta-price>{{ $activeProduct['priceFormatted'] ?? '' }}</span>
                     <span class="shelf-active-meta__audience" data-meta-audience @if(empty($activeProduct['audience'])) hidden @endif>{{ !empty($activeProduct['audience']) ? 'For '.$activeProduct['audience'] : '' }}</span>
                 </div>
-                <p class="shelf-active-meta__notes" data-meta-notes @if(empty($activeProduct['notes'])) hidden @endif>
+                <p class="shelf-active-meta__notes{{ empty($activeProduct['notes']) ? ' is-empty' : '' }}" data-meta-notes aria-hidden="{{ empty($activeProduct['notes']) ? 'true' : 'false' }}">
                     @if(!empty($activeProduct['notes']))
                         Main Notes: {{ implode(' · ', array_slice($activeProduct['notes'], 0, 4)) }}
+                    @else
+                        &nbsp;
                     @endif
                 </p>
             </div>
