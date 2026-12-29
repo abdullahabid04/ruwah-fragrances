@@ -49,19 +49,27 @@
                     </div>
 
                     <div class="detail-stage">
-                        <img
-                            src="{{ asset(ltrim($product['image'], '/')) }}"
-                            srcset="{{ asset(ltrim($product['imageSmall'], '/')) }} 480w, {{ asset(ltrim($product['image'], '/')) }} 1000w"
-                            sizes="(max-width: 991px) 92vw, 44vw"
-                            alt="{{ $product['imageAlt'] }}"
-                            width="1000"
-                            height="1000"
-                            data-detail-main-image
-                        >
-                        <div class="detail-stage__placeholder" data-detail-placeholder hidden>
-                            <span class="eyebrow">Temporary Gallery Position</span>
-                            <p data-detail-placeholder-text>Additional RUWAH studio photography pending.</p>
-                        </div>
+                        @if (! empty($product['image']))
+                            <img
+                                src="{{ asset(ltrim($product['image'], '/')) }}"
+                                srcset="{{ asset(ltrim($product['imageSmall'], '/')) }} 480w, {{ asset(ltrim($product['image'], '/')) }} 1000w"
+                                sizes="(max-width: 991px) 92vw, 44vw"
+                                alt="{{ $product['imageAlt'] }}"
+                                width="1000"
+                                height="1000"
+                                data-detail-main-image
+                            >
+                            <div class="detail-stage__placeholder" data-detail-placeholder hidden>
+                                <span class="eyebrow">Temporary Gallery Position</span>
+                                <p data-detail-placeholder-text>Additional RUWAH studio photography pending.</p>
+                            </div>
+                        @else
+                            <img src="" alt="{{ $product['name'] }}" width="1000" height="1000" data-detail-main-image hidden>
+                            <div class="detail-stage__placeholder" data-detail-placeholder>
+                                <span class="eyebrow">{{ $product['collection'] }}</span>
+                                <p data-detail-placeholder-text>{{ $product['name'] }} — Official RUWAH bottle photography coming soon.</p>
+                            </div>
+                        @endif
                     </div>
                 </div>
 
@@ -166,6 +174,10 @@
                             </div>
                         @endif
                     </dl>
+
+                    @if (!empty($product['longevity']))
+                        <p class="detail-longevity-note">*Suggested longevity target for RUWAH's formulation; actual performance should be confirmed through wear testing.</p>
+                    @endif
 
                     <details class="detail-accordion">
                         <summary>Shipping &amp; Payment Information</summary>

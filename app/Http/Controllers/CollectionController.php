@@ -13,7 +13,7 @@ class CollectionController extends Controller
 
     public function index()
     {
-        $categories = $this->showroom->catalogue()
+        $categories = $this->showroom->collectionsCatalogue()
             ->filter(fn (Category $category) => $category->products->isNotEmpty())
             ->values();
 

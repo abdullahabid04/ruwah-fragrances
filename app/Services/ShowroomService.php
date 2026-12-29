@@ -40,12 +40,32 @@ class ShowroomService
             ->with([
                 'products' => fn ($query) => $query
                     ->active()
+                    ->where('show_on_home', true)
                     ->with(['variants', 'images', 'notes', 'approvedReviews'])
                     ->orderBy('sort_order')
                     ->orderBy('name'),
             ])
             ->orderBy('sort_order')
             ->get();
+    }
+
+    public function collectionsCatalogue(): Collection
+    {
+        $seriesOrder = ['signature-series', 'wild-series', 'vintage-series', 'cult-series'];
+
+        return Category::query()
+            ->active()
+            ->whereIn('slug', $seriesOrder)
+            ->with([
+                'products' => fn ($query) => $query
+                    ->active()
+                    ->with(['variants', 'images', 'notes', 'approvedReviews'])
+                    ->orderBy('sort_order')
+                    ->orderBy('name'),
+            ])
+            ->get()
+            ->sortBy(fn (Category $cat) => array_search($cat->slug, $seriesOrder, true))
+            ->values();
     }
 
     /**

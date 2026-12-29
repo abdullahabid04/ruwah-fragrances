@@ -166,7 +166,7 @@ class CartService
                 'line_total_formatted' => Money::format($variant->price * $quantity, $variant->currency),
                 'stock_status' => $variant->stock_status,
                 'max_quantity' => $max,
-                'image' => $image?->path,
+                'image' => $image?->path ?? 'images/brand/ruwah-logo.svg',
                 'image_alt' => $image?->alt_text ?? $product->name,
             ];
         }

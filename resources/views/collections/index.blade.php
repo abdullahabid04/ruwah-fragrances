@@ -80,15 +80,23 @@
                                     @if (!empty($product['audience']))
                                         <span class="product-card__badge">{{ $product['audience'] }}</span>
                                     @endif
-                                    <img
-                                        src="{{ asset(ltrim($product['imageSmall'], '/')) }}"
-                                        srcset="{{ asset(ltrim($product['imageSmall'], '/')) }} 480w, {{ asset(ltrim($product['image'], '/')) }} 1000w"
-                                        sizes="(max-width: 575px) 90vw, (max-width: 991px) 45vw, 23vw"
-                                        alt="{{ $product['imageAlt'] }}"
-                                        width="480"
-                                        height="480"
-                                        loading="lazy"
-                                    >
+                                    @if (!empty($product['imageSmall']))
+                                        <img
+                                            src="{{ asset(ltrim($product['imageSmall'], '/')) }}"
+                                            srcset="{{ asset(ltrim($product['imageSmall'], '/')) }} 480w, {{ asset(ltrim($product['image'], '/')) }} 1000w"
+                                            sizes="(max-width: 575px) 90vw, (max-width: 991px) 45vw, 23vw"
+                                            alt="{{ $product['imageAlt'] }}"
+                                            width="480"
+                                            height="480"
+                                            loading="lazy"
+                                        >
+                                    @else
+                                        <div class="product-card__placeholder" aria-label="{{ $product['name'] }} bottle photography coming soon">
+                                            <img src="{{ asset('images/brand/ruwah-logo.svg') }}" alt="" width="120" height="31" class="product-card__placeholder-logo">
+                                            <strong>{{ $product['name'] }}</strong>
+                                            <span>Photography Coming Soon</span>
+                                        </div>
+                                    @endif
                                 </a>
 
                                 <div class="product-card__body">

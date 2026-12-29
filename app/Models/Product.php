@@ -26,6 +26,7 @@ class Product extends Model
         'source_url',
         'data_confidence',
         'is_featured',
+        'show_on_home',
         'status',
         'sort_order',
     ];
@@ -35,6 +36,7 @@ class Product extends Model
         return [
             'best_for' => 'array',
             'is_featured' => 'boolean',
+            'show_on_home' => 'boolean',
             'sort_order' => 'integer',
         ];
     }
