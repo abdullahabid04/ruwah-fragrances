@@ -1,3 +1,131 @@
+/* ------------------------------------------------------------------ Policy Pages */
+
+.policy-shell {
+    max-width: 1180px;
+}
+
+.policy-updated {
+    margin-top: 0.65rem;
+    color: var(--rw-gold);
+    font-size: 0.86rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.policy-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    align-items: start;
+}
+
+.policy-content {
+    padding: clamp(1.5rem, 3.2vw, 2.8rem);
+}
+
+.policy-intro {
+    font-size: 1.04rem;
+    line-height: 1.75;
+    color: var(--rw-ivory);
+    margin-bottom: 1.6rem;
+}
+
+.policy-section {
+    padding-bottom: 1.6rem;
+    margin-bottom: 1.6rem;
+    border-bottom: 1px solid rgba(185, 150, 85, 0.16);
+}
+
+.policy-section:last-of-type {
+    border-bottom: 0;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.policy-section h2 {
+    font-family: var(--rw-font-display);
+    font-size: clamp(1.55rem, 2.2vw, 2rem);
+    color: var(--rw-gold-bright);
+    margin-bottom: 0.85rem;
+}
+
+.policy-section h3 {
+    font-family: var(--rw-font-ui);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--rw-ivory);
+    margin: 1.15rem 0 0.55rem;
+}
+
+.policy-section p {
+    font-size: 0.98rem;
+    line-height: 1.78;
+    color: rgba(242, 238, 231, 0.88);
+    margin-bottom: 0.75rem;
+}
+
+.policy-list {
+    margin: 0.45rem 0 0.95rem 1.25rem;
+    padding: 0;
+    color: rgba(242, 238, 231, 0.86);
+    font-size: 0.96rem;
+    line-height: 1.72;
+}
+
+.policy-list li {
+    margin-bottom: 0.42rem;
+}
+
+.policy-closing {
+    margin-top: 1.8rem;
+    padding-top: 1.3rem;
+    border-top: 1px solid rgba(185, 150, 85, 0.28);
+    color: var(--rw-gold-bright);
+    font-family: var(--rw-font-display);
+    font-style: italic;
+    font-size: 1.3rem;
+    line-height: 1.45;
+}
+
+.policy-nav-card {
+    position: sticky;
+    top: calc(var(--rw-header-h) + 1.8rem);
+    padding: 1.35rem 1.25rem;
+}
+
+.policy-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.policy-nav__link {
+    display: block;
+    padding: 0.55rem 0.75rem;
+    border-radius: 7px;
+    color: var(--rw-taupe);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background 0.16s ease, color 0.16s ease;
+}
+
+.policy-nav__link:hover,
+.policy-nav__link.is-current {
+    background: rgba(185, 150, 85, 0.14);
+    color: var(--rw-ivory);
+}
+
+@media (max-width: 991.98px) {
+    .policy-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .policy-nav-card {
+        position: static;
+    }
+}
+
 /* ------------------------------------------------------------------ World of RUWAH v2.0 (AEH-05) */
 
 .world-section {

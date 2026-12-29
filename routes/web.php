@@ -9,6 +9,7 @@ use App\Http\Controllers\EditorialController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\PolicyController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\ShowroomController;
 use Illuminate\Support\Facades\Route;
@@ -51,6 +52,7 @@ Route::prefix('admin/payments')->name('admin.payments.')->group(function () {
 });
 
 Route::get('/the-world-of-ruwah', [PageController::class, 'world'])->name('world');
+Route::get('/policies/{slug}', [PolicyController::class, 'show'])->name('policies.show');
 Route::get('/connect', [PageController::class, 'connect'])->name('connect');
 Route::post('/connect', [ContactController::class, 'store'])
     ->middleware('throttle:5,1')

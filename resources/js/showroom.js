@@ -1910,11 +1910,41 @@ export function initChrome() {
         if (remove) {
             event.preventDefault();
             removeCartLine(remove.dataset.cartRemove);
+            return;
+        }
+
+        const policiesToggle = target.closest('[data-policies-toggle]');
+        if (policiesToggle) {
+            event.preventDefault();
+            const popup = qs('[data-policies-popup]');
+            if (popup) {
+                const opening = popup.hidden;
+                popup.hidden = !opening;
+                policiesToggle.setAttribute('aria-expanded', opening ? 'true' : 'false');
+            }
+            return;
+        }
+
+        const policiesPopup = qs('[data-policies-popup]');
+        if (policiesPopup && !policiesPopup.hidden) {
+            if (target.closest('.policies-popup__item') || !target.closest('[data-policies-wrapper]')) {
+                policiesPopup.hidden = true;
+                qs('[data-policies-toggle]')?.setAttribute('aria-expanded', 'false');
+            }
         }
     });
 
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') {
+            const policiesPopup = qs('[data-policies-popup]');
+            if (policiesPopup && !policiesPopup.hidden) {
+                policiesPopup.hidden = true;
+                const trigger = qs('[data-policies-toggle]');
+                trigger?.setAttribute('aria-expanded', 'false');
+                trigger?.focus({ preventScroll: true });
+                return;
+            }
+
             if (config.activeLayer) {
                 event.preventDefault();
                 config.activeLayer.close();
